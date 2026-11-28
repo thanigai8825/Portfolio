@@ -160,8 +160,8 @@ for (const label of ["All work", ...library.map((g) => g.short)]) {
   });
   $(".filters").append(btn);
 }
-$(".section-head sup").textContent = entries.length;
-$(".section-nav a span").textContent = entries.length;
+
+
 document.querySelectorAll("[data-view]").forEach((btn) =>
   btn.addEventListener("click", () => {
     $("#projects").classList.toggle("list", btn.dataset.view === "list");
@@ -243,37 +243,37 @@ document.addEventListener("click", (e) => {
   if (!rail.contains(e.target)) closeMenu();
 });
 matchMedia("(min-width:851px)").addEventListener("change", () => closeMenu());
-const links = [...document.querySelectorAll(".section-nav a")];
-const sections = links.map((link) => document.querySelector(link.hash));
-let scheduled = false;
-function updateLocation() {
-  scheduled = false;
-  const threshold = window.innerHeight * 0.36;
-  let index = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top <= threshold) index = i;
-  });
-  if (
-    window.scrollY + window.innerHeight >=
-    document.documentElement.scrollHeight - 3
-  )
-    index = sections.length - 1;
-  links.forEach((link, i) => {
-    if (i === index) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
+for (const group of library) {
+  const service = el("div", "profile-row");
+  service.append(el("h3", "", group.name), el("p", "", group.sidebarSummary));
+  $("#panel-services").append(service);
 }
-window.addEventListener(
-  "scroll",
-  () => {
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(updateLocation);
-    }
-  },
-  { passive: true },
-);
-updateLocation();
+const reviews = $("#quotes").cloneNode(true);
+if (reviews.childElementCount) {
+  $("#panel-reviews").append(...Array.from(reviews.children));
+} else {
+  $("#panel-reviews").append(el("p", "", "No published reviews yet."));
+}
+const profileTabs = Array.from(document.querySelectorAll(".profile-tabs button"));
+function selectProfileTab(active) {
+  for (const tab of profileTabs) {
+    const selected = tab === active;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+  }
+}
+profileTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectProfileTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    const count = profileTabs.length;
+    const target = {ArrowRight: (index + 1) % count, ArrowLeft: (index + count - 1) % count, Home: 0, End: count - 1}[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    selectProfileTab(profileTabs[target]);
+    profileTabs[target].focus();
+  });
+});
 const observer = new IntersectionObserver((items) => {
   for (const item of items)
     if (item.isIntersecting) {
@@ -284,17 +284,25 @@ const observer = new IntersectionObserver((items) => {
 document
   .querySelectorAll(".editorial")
   .forEach((section) => observer.observe(section));
-$("#copy").addEventListener("click", async () => {
-  const address = "thanigaivel8825@gmail.com";
-  try {
-    await navigator.clipboard.writeText(address);
-    $("#copy-status").textContent = "Email copied";
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents($(".email-row a"));
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    $("#copy-status").textContent = "Email selected. Use your copy command.";
-  }
-});
+for (const button of document.querySelectorAll("#rail-copy, #copy")) {
+  const label = button.querySelector("span") || button;
+  const originalLabel = label.textContent.trim();
+  let resetTimer;
+  button.addEventListener("click", async () => {
+    const emailLink = $(".email-row a");
+    clearTimeout(resetTimer);
+    try {
+      await navigator.clipboard.writeText(emailLink.getAttribute("href").slice("mailto:".length));
+      label.textContent = "Email copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(emailLink);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = "Use copy command";
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { label.textContent = originalLabel; }, 2500);
+  });
+}

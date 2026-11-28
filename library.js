@@ -1,5 +1,5 @@
 // Add a local portrait path and approved client quotations when available.
-const profile = { portrait: "", testimonials: [] };
+const profile = { portrait: "assets/thanigaivel-portrait.png", testimonials: [] };
 
 // Each slot accepts a title, a brief, media, and optional case-study notes.
 // For video use {type: 'video', src: 'assets/film.mp4', alt: '...', poster: '...', captions: 'assets/captions.vtt'}.
@@ -24,9 +24,10 @@ const library = [
   {
     name: "Product & UI/UX Design",
     short: "Product",
+    sidebarSummary: "Interfaces for web and mobile apps.",
     code: "P",
     slots: [{ layout: "wide" }, {}, {}, {}],
-    color: "#dce2d4",
+    color: "#f5f5f5",
     summary:
       "Digital products, SaaS platforms, AI-powered applications, dashboards and mobile experiences.",
     service:
@@ -35,9 +36,10 @@ const library = [
   {
     name: "Website Design & Development",
     short: "Website",
+    sidebarSummary: "Responsive websites and Framer builds.",
     code: "W",
     slots: [{ layout: "wide" }, {}, {}, {}],
-    color: "#dce2e7",
+    color: "#ededed",
     summary:
       "Premium websites, startup landing pages, responsive interfaces and Framer development.",
     service:
@@ -46,9 +48,10 @@ const library = [
   {
     name: "Branding & Visual Design",
     short: "Branding",
+    sidebarSummary: "Visual identities and pitch decks.",
     code: "B",
     slots: [{ layout: "wide" }, {}, {}, {}],
-    color: "#e9dfd5",
+    color: "#e6e6e6",
     summary:
       "Visual identities, brand systems, marketing materials and investor pitch decks.",
     service:
@@ -57,9 +60,10 @@ const library = [
   {
     name: "Motion & Creative Design",
     short: "Motion",
+    sidebarSummary: "Motion graphics and product films.",
     code: "M",
     slots: [{ layout: "wide" }, {}, {}, {}],
-    color: "#e1dce8",
+    color: "#f0f0f0",
     summary:
       "Motion graphics, promotional videos, product showcases and visual storytelling.",
     service:
