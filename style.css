@@ -1544,7 +1544,7 @@ main { container: portfolio-main / inline-size; }
 @media (width < 1200px) {
   .layout { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   .bottom-work-nav {
-    --work-nav-inset: calc(40px + env(safe-area-inset-bottom));
+    --work-nav-inset: calc(32px + env(safe-area-inset-bottom));
     --work-nav-gap: 5px;
     position: fixed;
     z-index: 10;
@@ -1630,7 +1630,7 @@ main { container: portfolio-main / inline-size; }
 }
 
 @media (max-width: 560px) {
-  .bottom-work-nav { --work-nav-inset: calc(30px + env(safe-area-inset-bottom)); }
+  .bottom-work-nav { --work-nav-inset: calc(22px + env(safe-area-inset-bottom)); }
 }
 
 @media (width < 1200px) and (prefers-reduced-motion: no-preference) {
