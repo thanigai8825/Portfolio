@@ -185,7 +185,7 @@ document.addEventListener("keydown", (event) => {
 
 function syncWorkHighlight() {
   const threshold = stackedProfile.matches ? 16 : workNav.getBoundingClientRect().bottom;
-  let active = selected;
+  let active = stackedProfile.matches ? library[0].short : selected;
   if (selected === "All work" && threshold > 0) {
     for (const group of workGroups) {
       if (group.getBoundingClientRect().top > threshold + 0.5) break;
