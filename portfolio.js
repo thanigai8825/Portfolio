@@ -157,8 +157,34 @@ function render() {
 const workNav = $(".work-nav");
 const filterBar = $(".filters");
 const workGroups = $("#projects").children;
+const stackedProfile = matchMedia("(width < 1200px)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const bottomWorkNav = $(".bottom-work-nav");
+const bottomWorkToggle = $(".bottom-work-toggle");
+const bottomWorkOptions = $("#bottom-work-options");
+
+function setBottomWorkOpen(open) {
+  bottomWorkToggle.setAttribute("aria-expanded", String(open));
+  bottomWorkOptions.hidden = !open;
+}
+
+bottomWorkToggle.addEventListener("click", () => {
+  setBottomWorkOpen(bottomWorkOptions.hidden);
+});
+document.addEventListener("click", (event) => {
+  if (!bottomWorkOptions.hidden && !bottomWorkNav.contains(event.target)) {
+    setBottomWorkOpen(false);
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !bottomWorkOptions.hidden) {
+    setBottomWorkOpen(false);
+    bottomWorkToggle.focus();
+  }
+});
+
 function syncWorkHighlight() {
-  const threshold = workNav.getBoundingClientRect().bottom;
+  const threshold = stackedProfile.matches ? 16 : workNav.getBoundingClientRect().bottom;
   let active = selected;
   if (selected === "All work" && threshold > 0) {
     for (const group of workGroups) {
@@ -166,7 +192,8 @@ function syncWorkHighlight() {
       active = group.dataset.category;
     }
   }
-  for (const button of filterBar.children) {
+  const buttons = stackedProfile.matches ? bottomWorkOptions.children : filterBar.children;
+  for (const button of buttons) {
     if (button.textContent === active) {
       if (!button.hasAttribute("aria-current")) button.setAttribute("aria-current", "location");
     } else if (button.hasAttribute("aria-current")) {
@@ -174,6 +201,7 @@ function syncWorkHighlight() {
     }
   }
 }
+
 window.addEventListener("scroll", syncWorkHighlight, { passive: true });
 window.addEventListener("pageshow", syncWorkHighlight);
 new ResizeObserver(() => {
@@ -193,7 +221,20 @@ for (const label of ["All work", ...library.map((g) => g.short)]) {
       reel.pause();
     }
   });
-  $(".filters").append(btn);
+  filterBar.append(btn);
+}
+for (const { short: label } of library) {
+  const option = el("button", "", label);
+  option.type = "button";
+  option.addEventListener("click", () => {
+    const section = Array.from(workGroups).find((group) => group.dataset.category === label);
+    setBottomWorkOpen(false);
+    const heading = section.querySelector("h3");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+  });
+  bottomWorkOptions.append(option);
 }
 
 
@@ -255,7 +296,6 @@ for (const quote of profile.testimonials) {
   $("#testimonials").hidden = false;
 }
 
-const stackedProfile = matchMedia("(width < 1200px)");
 const socialLinks = $(".profile-links");
 function placeSocialLinks() {
   const row = stackedProfile.matches ? $(".profile-contact-row") : $(".profile-foot");
@@ -264,6 +304,8 @@ function placeSocialLinks() {
 placeSocialLinks();
 stackedProfile.addEventListener("change", () => {
   placeSocialLinks();
+  setBottomWorkOpen(false);
+  syncWorkHighlight();
   if (stackedProfile.matches && selected !== "All work") {
     selected = "All work";
     render();
