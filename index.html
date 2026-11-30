@@ -10,58 +10,83 @@
     />
     <title>Thanigai — Independent Designer</title>
     <link rel="icon" href="assets/mark.svg?v=neutral" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=project1" />
-    <script src="library.js?v=portrait" defer></script>
-    <script src="portfolio.js?v=project1" defer></script>
+    <link rel="stylesheet" href="style.css?v=shared-divider" />
+    <script src="library.js?v=figma-tabs-2" defer></script>
+    <script src="portfolio.js?v=contact-links" defer></script>
 
   </head>
   <body id="top">
-    <a class="skip" href="#main">Skip to content</a>
+    <a target="_blank" rel="noopener" class="skip" href="#main">Skip to content</a>
     <div class="layout">
       <aside class="rail profile-rail" aria-label="Designer profile">
-        <div class="rail-head">
-          <a class="brand" href="#top">Thanigai.</a>
-          <button class="menu" type="button" aria-expanded="false" aria-controls="rail-content">Profile ☰</button>
-        </div>
         <div id="rail-content">
           <header class="profile-card">
             <div class="profile-top">
               <div id="portrait" class="portrait" aria-hidden="true"><span>Tv.</span></div>
               <h2>Thanigai</h2></div>
-            <p>Independent multidisciplinary designer in India.<br>I design products, websites and visual identities for teams worldwide.</p>
+            <p>Independent multidisciplinary designer in India. <br>I design products, websites and visual identities for teams worldwide.</p>
+            <div class="profile-contact-row">
             <div class="profile-actions">
-              <a href="mailto:thanigaivel8825@gmail.com">Get in touch <img class="contact-icon" src="assets/hero-contact.svg" alt=""></a>
-              <button type="button" id="rail-copy" aria-live="polite"><span>Copy email</span><img class="copy-icon" src="assets/hero-copy.svg" alt=""></button>
+              <a target="_blank" rel="noopener" href="https://calendly.com/thanigaivel8825/design-meet">Get in touch <img class="contact-icon" src="assets/hero-contact.svg" alt=""></a>
+            </div>
             </div>
           </header>
-          <div class="profile-tabs" role="tablist" aria-label="Profile details">
-            <button role="tab" id="tab-bio" aria-selected="true" aria-controls="panel-bio">About</button>
-            <button role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experience</button>
-            <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
-            <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
+          <div class="profile-details">
+            <div class="profile-tabs" role="tablist" aria-label="Profile details">
+              <button role="tab" id="tab-bio" aria-selected="true" aria-controls="panel-bio">About</button>
+              <button role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experience</button>
+              <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
+              <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
+            </div>
+            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-bio" aria-labelledby="tab-bio">
+              <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive&nbsp;form.</p>
+              <p>I'm passionate about creating beautiful products that empower people.</p>
+              <a target="_blank" rel="noopener" class="story-link" href="#about">Know my story...</a>
+            </section>
+            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-services" aria-labelledby="tab-services" hidden></section>
+            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-experience" aria-labelledby="tab-experience" hidden>
+              <div class="profile-row"><div><h3>Independent product designer</h3><p>Self-employed</p></div><span>2025 – Now</span></div>
+              <div class="profile-row"><div><h3>Senior product designer</h3><p>Quanta Labs</p></div><span>2024 – 2025</span></div>
+            </section>
+            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+              <img class="review-quotes" src="assets/review-quotes.svg" alt="">
+              <blockquote>I expected a website and got a calmer business. The first drop sold out before lunch.</blockquote>
+              <div class="review-byline">
+                <span class="review-avatar"><img src="assets/review-sushanth.png" alt=""></span>
+                <div><h3>Sushanth</h3><p>Head of Product, Tally Money</p></div>
+              </div>
+              <div class="review-controls">
+                <div class="review-position" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="review-arrows">
+                  <button type="button" disabled aria-label="Previous review"><img src="assets/review-arrow.svg" alt=""></button>
+                  <button type="button" disabled aria-label="Next review"><img src="assets/review-arrow.svg" alt=""></button>
+                </div>
+              </div>
+            </section>
           </div>
-          <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-bio" aria-labelledby="tab-bio">
-            <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive form.</p>
-            <p>I work from the first sketch through responsive layouts, interactions and the details people use every day.</p>
-          </section>
-          <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-services" aria-labelledby="tab-services" hidden></section>
-          <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-experience" aria-labelledby="tab-experience" hidden>
-            <h3>Independent multidisciplinary designer</h3><p>India · Working worldwide</p>
-            <a href="https://www.linkedin.com/in/thanigaivel8825/">Experience on LinkedIn ↗</a>
-          </section>
-          <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-reviews" aria-labelledby="tab-reviews" hidden></section>
-          <div class="profile-foot"><span>© Thanigaivel V</span><div class="profile-links"><a href="https://www.linkedin.com/in/thanigaivel8825/" aria-label="LinkedIn profile"><img src="assets/hero-linkedin.svg" alt=""></a><span class="social-mark" title="Instagram"><img src="assets/hero-instagram.svg" alt="Instagram"></span></div></div></div></aside>
+          <div class="profile-foot"><span>© Thanigaivel V</span><div class="profile-links"><a target="_blank" rel="noopener" href="mailto:thanigaivel8825@gmail.com" aria-label="Send email"><img src="assets/profile-email.svg" alt=""></a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/thanigaivel8825/" aria-label="LinkedIn profile"><img src="assets/hero-linkedin.svg" alt=""></a><a target="_blank" rel="noopener" href="https://www.instagram.com/worth.story/" aria-label="Instagram profile"><img src="assets/hero-instagram.svg" alt=""></a></div></div></div></aside>
       <main id="main">
-        <section class="work" id="work" aria-labelledby="work-title">
-          <div class="section-head">
-            <h1 id="work-title">Work library</h1></div>
-          <div
-            class="filters"
-            role="group"
-            aria-label="Filter the library"
-          ></div>
-          <p class="sr" id="result-count" role="status"></p>
-          <div class="hero-media" aria-hidden="true"></div><div id="projects"></div>
+        <header class="work-nav">
+            <div class="section-head">
+              <h1 id="work-title">Work library</h1></div>
+            <div
+              class="filters"
+              role="group"
+              aria-label="Filter the library"
+            ></div>
+            <p class="sr" id="result-count" role="status"></p>
+        </header>
+        <section class="work" id="work" aria-label="Portfolio work">
+          <div class="work-intro">
+            <div class="hero-media">
+              <video id="showreel" autoplay muted loop playsinline preload="auto"
+                poster="assets/cosmos-studio-showreel.jpg" aria-label="Cosmos Studio Showreel">
+                <source src="assets/cosmos-studio-showreel.mp4" type="video/mp4">
+                <a target="_blank" rel="noopener" href="assets/cosmos-studio-showreel.mp4">Open Cosmos Studio Showreel</a>
+              </video>
+            </div>
+          </div>
+          <div id="projects"></div>
         </section>
         <section id="approach" class="editorial">
           <p class="kicker">Design philosophy</p>
@@ -105,21 +130,9 @@
             </p>
           </div>
           <div class="about-copy">
-            <p>
-              I’m an independent multidisciplinary designer working at the
-              intersection of design, technology and business.
-            </p>
-            <p>
-              I work across digital products, websites, visual identities and
-              motion, helping businesses turn complex ideas into experiences
-              that are clear, purposeful and memorable.
-            </p>
-            <p>
-              I believe good design starts with understanding what a business is
-              trying to achieve and making that vision easier for people to
-              understand, experience and trust.
-            </p>
-            <a
+            <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive&nbsp;form.</p>
+            <p>I'm passionate about creating beautiful products that empower people.</p>
+            <a target="_blank" rel="noopener"
               class="inline"
               href="https://www.linkedin.com/in/thanigaivel8825/"
               >Find me on LinkedIn <span class="ne" aria-hidden="true"></span
@@ -139,14 +152,13 @@
             design partner.
           </p>
           <div class="email-row">
-            <a href="mailto:thanigaivel8825@gmail.com"
+            <a target="_blank" rel="noopener" href="mailto:thanigaivel8825@gmail.com"
               >thanigaivel8825@gmail.com
               <span class="ne" aria-hidden="true"></span></a
-            ><button id="copy" type="button" aria-live="polite">Copy email</button
             >
           </div>
           <div class="footer-bottom">
-            <span>Thanigaivel V</span><a href="#top">Back to top ↑</a>
+            <span>Thanigaivel V</span><a target="_blank" rel="noopener" href="#top">Back to top ↑</a>
           </div>
         </footer>
       </main>

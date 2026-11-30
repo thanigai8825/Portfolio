@@ -24,50 +24,34 @@ const library = [
   {
     name: "Product & UI/UX Design",
     short: "Product",
-    sidebarSummary: "Interfaces for web and mobile apps.",
+    summary: "Web and mobile apps, from first sketch to launch.",
     code: "P",
     slots: [{ layout: "wide" }, {}, {}, {}],
     color: "#f5f5f5",
-    summary:
-      "Digital products, SaaS platforms, AI-powered applications, dashboards and mobile experiences.",
-    service:
-      "For a product that needs to be easier to understand or use. I map the core journey, prototype the interactions and design the screens and states that hold it together.",
   },
   {
     name: "Website Design & Development",
     short: "Website",
-    sidebarSummary: "Responsive websites and Framer builds.",
+    summary: "Responsive websites and Framer builds.",
     code: "W",
     slots: [{ layout: "wide" }, {}, {}, {}],
     color: "#ededed",
-    summary:
-      "Premium websites, startup landing pages, responsive interfaces and Framer development.",
-    service:
-      "For a business with a story to tell online. I shape the information, design across breakpoints and translate the system into a responsive website or Framer build.",
   },
   {
     name: "Branding & Visual Design",
     short: "Branding",
-    sidebarSummary: "Visual identities and pitch decks.",
+    summary: "Visual identities and pitch decks.",
     code: "B",
     slots: [{ layout: "wide" }, {}, {}, {}],
     color: "#e6e6e6",
-    summary:
-      "Visual identities, brand systems, marketing materials and investor pitch decks.",
-    service:
-      "For a business finding its voice or preparing for a new audience. I connect identity, typography, visual language and pitch materials around one clear idea.",
   },
   {
     name: "Motion & Creative Design",
     short: "Motion",
-    sidebarSummary: "Motion graphics and product films.",
+    summary: "Motion graphics and product films.",
     code: "M",
     slots: [{ layout: "wide" }, {}, {}, {}],
     color: "#f0f0f0",
-    summary:
-      "Motion graphics, promotional videos, product showcases and visual storytelling.",
-    service:
-      "For an idea that needs time and movement to make sense. I work from story and style frames through timing, transitions and final delivery.",
   },
 ].map((group) => ({
   ...group,
@@ -76,3 +60,9 @@ const library = [
     ...slot,
   })),
 }));
+
+const services = [
+  library[0],
+  { name: "Design systems", summary: "Components and tokens in Figma and code.", color: "#f4f4f2" },
+  ...library.slice(1),
+];

@@ -109,6 +109,7 @@ function render() {
   for (const [index, group] of library.entries()) {
     if (selected !== "All work" && selected !== group.short) continue;
     const section = el("section", "group");
+    section.dataset.category = group.short;
     section.style.setProperty("--tile", group.color);
     const head = el("div", "group-head");
     head.append(
@@ -150,13 +151,47 @@ function render() {
       "aria-pressed",
       String(button.textContent === selected),
     );
+  syncWorkHighlight();
   $("#result-count").textContent = visible().length + " project slots shown";
 }
+const workNav = $(".work-nav");
+const filterBar = $(".filters");
+const workGroups = $("#projects").children;
+function syncWorkHighlight() {
+  const threshold = workNav.getBoundingClientRect().bottom;
+  let active = selected;
+  if (selected === "All work" && threshold > 0) {
+    for (const group of workGroups) {
+      if (group.getBoundingClientRect().top > threshold + 0.5) break;
+      active = group.dataset.category;
+    }
+  }
+  for (const button of filterBar.children) {
+    if (button.textContent === active) {
+      if (!button.hasAttribute("aria-current")) button.setAttribute("aria-current", "location");
+    } else if (button.hasAttribute("aria-current")) {
+      button.removeAttribute("aria-current");
+    }
+  }
+}
+window.addEventListener("scroll", syncWorkHighlight, { passive: true });
+window.addEventListener("pageshow", syncWorkHighlight);
+new ResizeObserver(() => {
+  workNav.parentElement.style.setProperty("--work-nav-height", workNav.offsetHeight + "px");
+  syncWorkHighlight();
+}).observe(workNav);
 for (const label of ["All work", ...library.map((g) => g.short)]) {
   const btn = el("button", "", label);
   btn.addEventListener("click", () => {
+    if (window.scrollY > 0) window.scrollTo({top: 0, behavior: "instant"});
     selected = label;
     render();
+    const reel = $("#showreel");
+    if (label === "All work") {
+      reel.play().catch(() => {}); // The browser can restrict autoplay.
+    } else {
+      reel.pause();
+    }
   });
   $(".filters").append(btn);
 }
@@ -196,13 +231,12 @@ $("#previous").addEventListener("click", () => step(-1));
 $("#next").addEventListener("click", () => step(1));
 render();
 
-for (const group of library) {
+for (const group of services) {
   const item = el("details");
   item.style.setProperty("--tile", group.color);
   item.append(
     el("summary", "", group.name),
     el("p", "", group.summary),
-    el("p", "", group.service),
   );
   $("#capabilities").append(item);
 }
@@ -221,38 +255,26 @@ for (const quote of profile.testimonials) {
   $("#testimonials").hidden = false;
 }
 
-const rail = $(".rail"),
-  menu = $(".menu");
-function closeMenu(restoreFocus = false) {
-  if (!rail.classList.contains("open")) return;
-  rail.classList.remove("open");
-  menu.setAttribute("aria-expanded", "false");
-  if (restoreFocus) menu.focus();
+const stackedProfile = matchMedia("(width < 1200px)");
+const socialLinks = $(".profile-links");
+function placeSocialLinks() {
+  const row = stackedProfile.matches ? $(".profile-contact-row") : $(".profile-foot");
+  row.append(socialLinks);
 }
-menu.addEventListener("click", () => {
-  const opened = rail.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(opened));
+placeSocialLinks();
+stackedProfile.addEventListener("change", () => {
+  placeSocialLinks();
+  if (stackedProfile.matches && selected !== "All work") {
+    selected = "All work";
+    render();
+    $("#showreel").play().catch(() => {});
+  }
 });
-rail
-  .querySelectorAll("a")
-  .forEach((a) => a.addEventListener("click", () => closeMenu()));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeMenu(true);
-});
-document.addEventListener("click", (e) => {
-  if (!rail.contains(e.target)) closeMenu();
-});
-matchMedia("(min-width:851px)").addEventListener("change", () => closeMenu());
-for (const group of library) {
+
+for (const group of services) {
   const service = el("div", "profile-row");
-  service.append(el("h3", "", group.name), el("p", "", group.sidebarSummary));
+  service.append(el("h3", "", group.name), el("p", "", group.summary));
   $("#panel-services").append(service);
-}
-const reviews = $("#quotes").cloneNode(true);
-if (reviews.childElementCount) {
-  $("#panel-reviews").append(...Array.from(reviews.children));
-} else {
-  $("#panel-reviews").append(el("p", "", "No published reviews yet."));
 }
 const profileTabs = Array.from(document.querySelectorAll(".profile-tabs button"));
 function selectProfileTab(active) {
@@ -284,25 +306,3 @@ const observer = new IntersectionObserver((items) => {
 document
   .querySelectorAll(".editorial")
   .forEach((section) => observer.observe(section));
-for (const button of document.querySelectorAll("#rail-copy, #copy")) {
-  const label = button.querySelector("span") || button;
-  const originalLabel = label.textContent.trim();
-  let resetTimer;
-  button.addEventListener("click", async () => {
-    const emailLink = $(".email-row a");
-    clearTimeout(resetTimer);
-    try {
-      await navigator.clipboard.writeText(emailLink.getAttribute("href").slice("mailto:".length));
-      label.textContent = "Email copied";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(emailLink);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      label.textContent = "Use copy command";
-    }
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => { label.textContent = originalLabel; }, 2500);
-  });
-}
