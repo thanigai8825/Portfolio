@@ -184,9 +184,22 @@ document.addEventListener("keydown", (event) => {
 });
 
 function syncWorkHighlight() {
-  const threshold = stackedProfile.matches ? 16 : workNav.getBoundingClientRect().bottom;
-  let active = stackedProfile.matches ? library[0].short : selected;
-  if (selected === "All work" && threshold > 0) {
+  let active = selected;
+  if (stackedProfile.matches) {
+    active = library[0].short;
+    let mostVisible = 0;
+    for (const group of workGroups) {
+      const { top, bottom } = group.getBoundingClientRect();
+      const visibleHeight = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+      if (visibleHeight > mostVisible) {
+        active = group.dataset.category;
+        mostVisible = visibleHeight;
+      } else if (mostVisible === 0 && bottom <= 0) {
+        active = group.dataset.category;
+      }
+    }
+  } else if (selected === "All work") {
+    const threshold = workNav.getBoundingClientRect().bottom;
     for (const group of workGroups) {
       if (group.getBoundingClientRect().top > threshold + 0.5) break;
       active = group.dataset.category;
@@ -204,6 +217,7 @@ function syncWorkHighlight() {
 
 window.addEventListener("scroll", syncWorkHighlight, { passive: true });
 window.addEventListener("pageshow", syncWorkHighlight);
+window.addEventListener("resize", syncWorkHighlight);
 new ResizeObserver(() => {
   workNav.parentElement.style.setProperty("--work-nav-height", workNav.offsetHeight + "px");
   syncWorkHighlight();
