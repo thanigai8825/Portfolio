@@ -1544,7 +1544,7 @@ main { container: portfolio-main / inline-size; }
 @media (width < 1200px) {
   .layout { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
   .bottom-work-nav {
-    --work-nav-inset: 10px;
+    --work-nav-inset: calc(30px + env(safe-area-inset-bottom));
     --work-nav-gap: 5px;
     position: fixed;
     z-index: 10;
