@@ -1646,3 +1646,136 @@ main { container: portfolio-main / inline-size; }
   from { clip-path: inset(100% 0 0 round 12px); }
   to { clip-path: inset(0 round 12px); }
 }
+
+.group + .group { margin-top: clamp(42px, 5vw, 76px); }
+.group-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.58fr); align-items:start; gap:24px; border-top:1px solid var(--rule); padding:28px 0 30px; }
+.group-head h3 { max-width:13ch; font-size:clamp(26px,2.4vw,44px); font-weight:500; line-height:1.15; letter-spacing:-.045em; }
+.group-summary { white-space:pre-line; max-width:100%; justify-self:start; color:var(--quiet); font-size:15px; line-height:1.55; }
+.cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 20px; align-items:start; }
+.card { grid-column:span 1; }
+.card.wide { grid-column:1/-1; }
+.plate { aspect-ratio:1.16; border-radius:7px; background:#f4f4f2; border-color:transparent; }
+.plate.wide-format { aspect-ratio:1.9; }
+.plate.portrait-format { aspect-ratio:4/5; }
+.plate img,.plate video { object-fit:cover; }
+.card-foot { display:block; padding-top:10px; }
+.card-foot > span:first-child { display:grid; gap:5px; }
+.card-foot .code,.card .arrow { display:none; }
+.card-title { display:block; font-size:17px; font-weight:500; }
+.group-product .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.group-branding .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.group-product .card.wide,.group-branding .card.wide { grid-column:1/-1; }
+.group-product .plate.wide-format,.group-branding .plate.wide-format { aspect-ratio:1.92; }
+.group-website .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.group-motion .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.group-website .card,.group-motion .card { grid-column:auto; }
+@media (max-width:760px) {
+ .group-head { grid-template-columns:1fr; gap:10px; padding:22px 0 20px; }
+ .group-head h3 { max-width:18ch; font-size:clamp(25px,7vw,36px); }
+ .group-summary { justify-self:start; font-size:14px; }
+ .cards,.group-product .cards,.group-branding .cards,.group-website .cards,.group-motion .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; }
+ .card,.group-website .card,.group-motion .card { grid-column:auto; }
+ .card.wide,.group-product .card.wide,.group-branding .card.wide { grid-column:1/-1; }
+ .group-product .plate.wide-format,.group-branding .plate.wide-format { aspect-ratio:1.5; }
+ .plate.wide-format { aspect-ratio:1.45; }
+ .card-title { font-size:15px; }
+}
+@media (max-width:420px) {
+ .cards,.group-product .cards,.group-branding .cards,.group-website .cards,.group-motion .cards { grid-template-columns:1fr; }
+ .card,.group-website .card,.group-motion .card,.card.wide,.group-product .card.wide,.group-branding .card.wide { grid-column:1/-1; }
+}
+
+/* Homepage project layouts and footer */
+#projects { margin-top: clamp(36px, 4vw, 64px); }
+#projects .group-head {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(55%, 420px));
+}
+#projects .card .plate::before,
+#projects .card .plate::after { display: none; }
+.group-product .card .plate { aspect-ratio: 2 / 1; }
+.group-website .card .plate,
+.group-branding .card:not(.wide) .plate { aspect-ratio: 1.42; }
+.group-motion .card .plate { aspect-ratio: 4 / 3; }
+.group-branding .card.feature .plate { aspect-ratio: 1.85; }
+.card-brief { color: var(--quiet); font-size: 14px; line-height: 1.45; }
+
+@media (width >= 1200px) {
+  .group-website .card:nth-child(2) .plate { aspect-ratio: 1.26; }
+  .group-website .card:nth-child(3) .plate,
+  .group-branding .card:nth-child(5) .plate { aspect-ratio: .98; }
+  .group-branding .card:nth-child(2) { margin-top: clamp(24px, 4vw, 96px); }
+  .group-branding .card:nth-child(2) .plate { aspect-ratio: 1.26; }
+  .group-branding .card:nth-child(4) .plate { aspect-ratio: 1.2; }
+}
+
+/* The portfolio leads straight from the work to the footer. */
+main > .editorial:not(:target) { display: none; }
+
+.portfolio-footer {
+  --footer-heading-line: 24px;
+  --footer-heading-gap: 40px;
+  --footer-row-line: 30px;
+  --footer-row-gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(124px, 9.6%);
+  align-items: start;
+  border-top: 1px solid rgb(92 92 92 / 10%);
+  border-radius: 0;
+  margin: 120px 0 0;
+  padding: 44px 0 50px;
+  color: #161616;
+}
+.portfolio-footer > :is(section, nav) { padding-inline-end: 16px; }
+.portfolio-footer h2 {
+  margin: 0 0 var(--footer-heading-gap);
+  font: 400 16px / var(--footer-heading-line) var(--type);
+  letter-spacing: normal;
+  color: #595957;
+}
+.portfolio-footer ul {
+  display: grid;
+  gap: var(--footer-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 clamp(16px, 2.1cqi, 20px) / var(--footer-row-line) var(--type);
+}
+.portfolio-footer > section ul { gap: 20px; }
+.portfolio-footer li { overflow-wrap: anywhere; }
+.portfolio-footer a:hover { text-decoration: underline; }
+.portfolio-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+  margin-block-start: calc(var(--footer-heading-line) + var(--footer-heading-gap) + 18px);
+  margin-inline-end: 16px;
+  white-space: nowrap;
+  font: 400 16px / var(--footer-row-line) var(--type);
+}
+.portfolio-back-top img {
+  display: block;
+  rotate: -90deg;
+  filter: brightness(.25);
+}
+
+@media (width < 1200px) {
+  .group-branding .cards, .group-website .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; margin-top: 80px; }
+  .portfolio-back-top { grid-column: 1 / -1; margin: 0; }
+}
+@media (width <= 760px) {
+  #projects .group-head { grid-template-columns: 1fr; }
+  .portfolio-footer {
+    --footer-heading-gap: 16px;
+    --footer-row-line: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 56px;
+    padding: 28px 0 16px;
+  }
+  .portfolio-footer > section ul { gap: 8px; }
+  .portfolio-footer > section { grid-column: 1 / -1; }
+}
+@media (width <= 420px) {
+  .group-branding .cards, .group-website .cards { grid-template-columns: 1fr; }
+}.card-brief, .project-brief { white-space: pre-line; }
