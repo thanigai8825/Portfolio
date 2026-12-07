@@ -151,6 +151,28 @@ showReview(0);
 
 // Profile tabs
 const tabs = $$('[role="tab"]');
+const indicator = $(".tab-indicator");
+let indicatorReady = false;
+
+// Slides the white pill under the selected tab. `animate: false` snaps it into place.
+function moveIndicator(animate = true) {
+  const active = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+  if (!active || !active.offsetWidth) return;
+  if (!animate || !indicatorReady) {
+    indicator.style.transition = "none";
+  }
+  indicator.style.width = active.offsetWidth + "px";
+  indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  if (!indicatorReady) {
+    void indicator.offsetWidth; // apply the snap before the animation returns
+    indicator.style.transition = "";
+    indicatorReady = true;
+  } else if (!animate) {
+    void indicator.offsetWidth;
+    indicator.style.transition = "";
+  }
+}
+
 function selectTab(active, focus = false) {
   tabs.forEach((tab) => {
     const on = tab === active;
@@ -158,6 +180,7 @@ function selectTab(active, focus = false) {
     tab.tabIndex = on ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
   });
+  moveIndicator();
   if (focus) active.focus();
 }
 tabs.forEach((tab, index) => {
@@ -176,6 +199,7 @@ const details = $("#profile-details");
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   details.classList.toggle("is-open", open);
+  if (open) moveIndicator(false);
 }
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 document.addEventListener("keydown", (event) => {
@@ -190,3 +214,8 @@ $("[data-about]").addEventListener("click", () => {
   selectTab($("#tab-about"));
   if (getComputedStyle(menu).display !== "none") setMenu(true);
 });
+
+// Keep the pill aligned when the layout or fonts change.
+window.addEventListener("resize", () => moveIndicator(false));
+document.fonts?.ready.then(() => moveIndicator(false));
+moveIndicator(false);

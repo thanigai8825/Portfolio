@@ -262,6 +262,8 @@ button {
 .socials img {
   width: 16px;
   height: 16px;
+  /* Keep each icon's own proportions; the mail glyph is wider than tall. */
+  object-fit: contain;
 }
 
 /* Profile tabs */
@@ -269,6 +271,7 @@ button {
   padding-top: 40px;
 }
 .tabs {
+  position: relative;
   display: flex;
   gap: 5px;
   height: 49px;
@@ -277,7 +280,27 @@ button {
   border-radius: 100px;
   background: var(--surface);
 }
+/* The white pill slides between tabs, easing in and out of each move. */
+.tab-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  border: 1px solid rgba(89, 89, 87, 0.1);
+  border-radius: 50px;
+  background: var(--white);
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.15);
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+.tabs.is-ready .tab-indicator {
+  will-change: transform;
+}
 .tabs [role="tab"] {
+  position: relative;
+  z-index: 1;
   flex: 1 0 0;
   min-width: 0;
   display: flex;
@@ -285,22 +308,24 @@ button {
   justify-content: center;
   text-align: center;
   padding: 8px 20px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 50px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
   white-space: nowrap;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.3s ease;
 }
 .tabs [role="tab"]:hover {
   color: var(--ink);
 }
 .tabs [aria-selected="true"] {
-  background: var(--white);
-  border-color: rgba(89, 89, 87, 0.1);
   color: var(--ink);
-  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.15));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator {
+    transition: none;
+  }
 }
 
 .panel {
