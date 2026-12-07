@@ -79,7 +79,7 @@ function openProject(p) {
     ),
     name,
   );
-  if (p.brief) info.append(el("p", "", p.brief));
+  if (p.brief) info.append(el("p", "project-brief", p.brief));
   const notes = el("dl");
   const fields = [
     ["context", "Business context"],
@@ -106,21 +106,23 @@ function openProject(p) {
 function render() {
   const projects = $("#projects");
   const fragment = document.createDocumentFragment();
-  for (const [index, group] of library.entries()) {
+  for (const group of library) {
     if (selected !== "All work" && selected !== group.short) continue;
     const section = el("section", "group");
     section.dataset.category = group.short;
     section.style.setProperty("--tile", group.color);
+    section.classList.add("group-" + group.short.toLowerCase());
     const head = el("div", "group-head");
     head.append(
-      el("span", "group-code", number(index + 1) + " /"),
       el("h3", "", group.name),
+      el("p", "group-summary", group.workSummary),
     );
     const cards = el("div", "cards");
     for (const p of entries.filter((project) => project.group === group)) {
       const card = el("button", "card");
       card.type = "button";
       card.classList.toggle("wide", p.layout === "wide");
+      card.classList.toggle("feature", p.feature === true);
       card.setAttribute("aria-haspopup", "dialog");
       card.setAttribute(
         "aria-label",
@@ -135,7 +137,11 @@ function render() {
       const arrow = el("span", "arrow");
       arrow.setAttribute("aria-hidden", "true");
       foot.append(label, arrow);
+      if (p.brief) label.append(el("span", "card-brief", p.brief));
+      foot.classList.toggle("sr", p.feature === true);
       card.append(plate(p, p.media[0]), foot);
+      
+      if (p.brief) card.setAttribute("aria-description", p.brief.replace(/\s+/g, " "));
       card.addEventListener("click", () => {
         opener = card;
         openProject(p);
