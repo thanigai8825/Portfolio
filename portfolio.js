@@ -103,9 +103,51 @@ window.addEventListener("resize", syncActiveFilter);
 syncActiveFilter();
 window.addEventListener("scroll", syncActiveFilter, { passive: true });
 
-// Services panel uses the category names.
-const services = $(".service-list");
-library.forEach((group) => services.append(el("li", null, group.name.replace("\n", " "))));
+// Services panel: each service has a title and a one-line description.
+const services = [
+  { title: "Product & UI/UX Design", text: "Web and mobile apps, from first sketch to launch." },
+  { title: "Design systems", text: "Components and tokens in Figma and code." },
+  { title: "Website Design & Development", text: "Responsive websites and Framer builds." },
+  { title: "Branding & Visual Design", text: "Visual identities and pitch decks." },
+  { title: "Motion & Creative Design", text: "Motion graphics and product films." },
+];
+const serviceList = $(".service-list");
+services.forEach((service) => {
+  const item = el("li", "service");
+  item.append(el("h3", null, service.title), el("p", null, service.text));
+  serviceList.append(item);
+});
+
+// Reviews: one quotation per entry in `reviews`. Add approved quotes here.
+const reviews = [
+  {
+    text: "I expected a website and got a calmer business. The first drop sold out before lunch.",
+    name: "Sushanth",
+    role: "Head of Product, Tally Money",
+  },
+];
+const reviewText = $(".review-text");
+const reviewName = $(".review-name");
+const reviewRole = $(".review-role");
+const reviewDots = $(".review-dots");
+const reviewPrev = $(".review-prev");
+const reviewNext = $(".review-next");
+let reviewIndex = 0;
+reviews.forEach(() => reviewDots.append(el("i")));
+function showReview(index) {
+  reviewIndex = (index + reviews.length) % reviews.length;
+  const review = reviews[reviewIndex];
+  reviewText.textContent = review.text;
+  reviewName.textContent = review.name;
+  reviewRole.textContent = review.role;
+  $$("i", reviewDots).forEach((dot, i) => dot.classList.toggle("is-active", i === reviewIndex));
+  const single = reviews.length < 2;
+  reviewPrev.disabled = single;
+  reviewNext.disabled = single;
+}
+reviewPrev.addEventListener("click", () => showReview(reviewIndex - 1));
+reviewNext.addEventListener("click", () => showReview(reviewIndex + 1));
+showReview(0);
 
 // Profile tabs
 const tabs = $$('[role="tab"]');

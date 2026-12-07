@@ -368,6 +368,107 @@ button {
   object-fit: cover;
 }
 
+/* Services list: bold title, muted line, divider between items. */
+.service-list {
+  gap: 0;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.service:last-child {
+  border-bottom: 0;
+}
+.service h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.service p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Reviews panel */
+.panel-reviews {
+  gap: 16px;
+}
+.review-mark {
+  width: 24px;
+  height: 24px;
+  opacity: 0.6;
+}
+.review-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.panel-reviews .byline {
+  gap: 12px;
+  margin-top: 4px;
+}
+.review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.review-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.review-role {
+  font-size: 16px;
+  color: var(--muted);
+}
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.review-dots {
+  display: flex;
+  gap: 6px;
+}
+.review-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: #d4d4d4;
+}
+.review-dots i.is-active {
+  width: 24px;
+  background: var(--ink);
+}
+.review-arrows {
+  display: flex;
+  gap: 8px;
+}
+.review-arrows button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 100px;
+  background: var(--surface);
+}
+.review-arrows button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.review-arrows img {
+  width: 14px;
+  height: 12px;
+}
+.review-prev img {
+  transform: rotate(180deg);
+}
+
 /* ---------- Main column ---------- */
 .main {
   container-type: inline-size;

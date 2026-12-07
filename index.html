@@ -66,11 +66,19 @@
             <section class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" tabindex="0" hidden>
               <ul class="service-list"></ul>
             </section>
-            <section class="panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
-              <blockquote>I expected a website and got a calmer business. The first drop sold out before lunch.</blockquote>
+            <section class="panel panel-reviews" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+              <img class="review-mark" src="assets/review-quotes.svg" width="24" height="24" alt="" />
+              <blockquote class="review-text"></blockquote>
               <div class="byline">
-                <img src="assets/review-sushanth.png" width="36" height="36" alt="" />
-                <div><h3>Sushanth</h3><p>Head of Product, Tally Money</p></div>
+                <img src="assets/review-sushanth.png" width="48" height="48" alt="" class="review-avatar" />
+                <div><h3 class="review-name"></h3><p class="review-role"></p></div>
+              </div>
+              <div class="review-controls">
+                <div class="review-dots" aria-hidden="true"></div>
+                <div class="review-arrows">
+                  <button type="button" class="review-prev" aria-label="Previous review"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                  <button type="button" class="review-next" aria-label="Next review"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                </div>
               </div>
             </section>
           </div>
