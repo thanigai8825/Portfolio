@@ -59,7 +59,10 @@ library.forEach((group) => {
 
 // Filters jump to a category; the pill of the category in view stays active.
 const filters = $(".filters");
+const bar = $(".work-bar");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let manualUntil = 0;
+
 library.forEach((group, index) => {
   const btn = el("button", "filter");
   btn.type = "button";
@@ -72,21 +75,32 @@ library.forEach((group, index) => {
   btn.append(el("span", null, group.short));
   btn.addEventListener("click", () => {
     setActiveFilter(group.id);
-    document.getElementById(group.id).scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
+    const section = document.getElementById(group.id);
+    const top = section.getBoundingClientRect().top + window.scrollY - bar.offsetHeight + 1;
+    // Ignore scroll-driven updates while the page travels to this section.
+    manualUntil = performance.now() + 1200;
+    window.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
   });
   filters.append(btn);
 });
+
 function setActiveFilter(id) {
   $$(".filter", filters).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
 }
+
 function syncActiveFilter() {
-  const line = window.innerHeight * 0.35;
+  bar.classList.toggle("is-stuck", bar.getBoundingClientRect().top <= 0);
+  if (performance.now() < manualUntil) return;
+  const line = bar.offsetHeight + 40;
   let current = library[0].id;
   $$(".category", projects).forEach((section) => {
     if (section.getBoundingClientRect().top <= line) current = section.id;
   });
   setActiveFilter(current);
 }
+window.addEventListener("scroll", syncActiveFilter, { passive: true });
+window.addEventListener("resize", syncActiveFilter);
+syncActiveFilter();
 window.addEventListener("scroll", syncActiveFilter, { passive: true });
 
 // Services panel uses the category names.
