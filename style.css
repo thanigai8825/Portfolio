@@ -577,7 +577,7 @@ button {
   aspect-ratio: 1528 / 836;
   background: var(--surface);
 }
-.hero img {
+.hero video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -815,7 +815,7 @@ button {
   .hero {
     aspect-ratio: 712 / 443;
   }
-  .hero img {
+  .hero video {
     object-position: 50% 100%;
   }
 
