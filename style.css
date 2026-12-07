@@ -1,19 +1,43 @@
 @font-face {
   font-family: Aeonik;
-  src: local("Aeonik Regular"), local("Aeonik-Regular"), url("assets/aeonik-trial/AeonikTRIAL-Regular.otf") format("opentype");
+  src: url("assets/aeonik-trial/AeonikTRIAL-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Aeonik;
+  src: url("assets/aeonik-trial/AeonikTRIAL-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Aeonik;
+  src: url("assets/aeonik-trial/AeonikTRIAL-Regular.otf") format("opentype");
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Aeonik;
-  src: local("Aeonik Bold"), local("Aeonik-Bold"), url("assets/aeonik-trial/AeonikTRIAL-Bold.otf") format("opentype");
+  src: url("assets/aeonik-trial/AeonikTRIAL-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Aeonik;
+  src: url("assets/aeonik-trial/AeonikTRIAL-Bold.otf") format("opentype");
   font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Aeonik;
-  src: local("Aeonik Medium"), local("Aeonik-Medium"), local("Aeonik Regular"), local("Aeonik-Regular"), url("assets/aeonik-trial/AeonikTRIAL-Regular.otf") format("opentype");
-  font-weight: 500;
+  src: url("assets/aeonik-trial/AeonikTRIAL-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 :root {
@@ -27,7 +51,9 @@
   --dark: #0c0c0c;
   --light: #ffffff;
   --accent: #ffffff;
-  --type: "Aeonik", sans-serif;
+  /* No Aeonik Medium file yet: medium text uses Regular. Set to 500 once AeonikTRIAL-Medium is added. */
+  --weight-medium: 400;
+  --type: "Aeonik", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--type);
   background: var(--paper);
   color: var(--ink);
@@ -122,7 +148,7 @@ footer :focus-visible {
   display: inline-flex;
   align-items: center;
   font-size: clamp(26px, 2.15vw, 34px);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1;
   letter-spacing: -0.067em;
 }
@@ -197,7 +223,7 @@ footer :focus-visible {
 .name {
   font-size: 15px;
   letter-spacing: -0.028em;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .role {
   font-size: 12px;
@@ -227,7 +253,7 @@ footer :focus-visible {
   line-height: 1.25;
 }
 .section-nav a[aria-current] {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   background: #f5f5f5;
 }
 .section-nav a:hover,
@@ -249,7 +275,7 @@ footer :focus-visible {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .availability i {
   width: 7px;
@@ -313,7 +339,7 @@ figcaption,
 .location,
 .views button,
 .detail-label {
-  font: 500 11px/1.4 var(--type);
+  font: var(--weight-medium) 11px/1.4 var(--type);
   text-transform: none;
   letter-spacing: -0.01em;
 }
@@ -332,7 +358,7 @@ figcaption,
 .topline > a {
   gap: 9px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .hero {
   display: grid;
@@ -352,7 +378,7 @@ h2 {
 h1 {
   font-size: clamp(47px, 5.2vw, 90px);
   line-height: 0.94;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.077em;
 }
 h1 em {
@@ -380,7 +406,7 @@ h1 em {
   padding: 10px 14px;
   margin-top: 21px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   transition:
     color 0.2s,
     background-color 0.2s,
@@ -540,7 +566,7 @@ figcaption button:hover {
   font-size: 10px;
 }
 .group-head h3 {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.04em;
   font-size: clamp(18px, 1.5vw, 27px);
 }
@@ -613,7 +639,7 @@ figcaption button:hover {
 }
 .card-title {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.02em;
 }
 .code {
@@ -682,7 +708,7 @@ footer h2 {
 .process h3,
 details summary {
   font-size: 17px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.03em;
 }
 .process p,
@@ -863,7 +889,7 @@ body:has(dialog[open]) {
   margin-top: 19px;
 }
 .detail-info dt {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   font-size: 13px;
   margin-top: 10px;
 }
@@ -872,7 +898,7 @@ body:has(dialog[open]) {
 }
 .dialog-foot button {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   padding: 7px 0;
 }
 .dialog-foot button:hover,
@@ -955,7 +981,7 @@ body:has(dialog[open]) {
     align-items: center;
     gap: 9px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
   .menu span {
     font: 16px var(--type);
@@ -1240,7 +1266,7 @@ body:has(dialog[open]) {
   .print-field, .print-link span { transition: none; transform: none; }
 }
 em, cite { font-style: normal; }
-h3, h4, strong, b, .section-nav a { font-weight: 500; }
+h3, h4, strong, b, .section-nav a { font-weight: var(--weight-medium); }
 .filters button, .section-nav a { font-size: 0.875rem; }
 /* Profile rail */
 .profile-rail {
@@ -1271,7 +1297,7 @@ h3, h4, strong, b, .section-nav a { font-weight: 500; }
   color: white;
   background: radial-gradient(ellipse at 15% 0%, #757572, transparent 68%), #282828;
 }
-.profile-top .portrait span { font-size: 25px; font-weight: 500; letter-spacing: -.06em; }
+.profile-top .portrait span { font-size: 25px; font-weight: var(--weight-medium); letter-spacing: -.06em; }
 .profile-top .availability {
   padding: 6px 11px;
   border-radius: 24px;
@@ -1282,7 +1308,7 @@ h3, h4, strong, b, .section-nav a { font-weight: 500; }
 .profile-card h2 {
   margin: 22px 0 9px;
   font-size: clamp(28px, 2.3vw, 35px);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: -.05em;
   line-height: 1.08;
 }
@@ -1293,15 +1319,15 @@ h3, h4, strong, b, .section-nav a { font-weight: 500; }
 
 .profile-tabs { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; padding: 4px; gap: 2px; }
 .profile-tabs button { min-width: 0; border-radius: 13px; padding: 9px 1px; color: var(--rail-muted); font-size: 13px; }
-.profile-tabs button[aria-selected="true"] { background: var(--rail-button); color: var(--rail-text); box-shadow: 0 1px 3px #0001; font-weight: 500; }
+.profile-tabs button[aria-selected="true"] { background: var(--rail-button); color: var(--rail-text); box-shadow: 0 1px 3px #0001; font-weight: var(--weight-medium); }
 .profile-panel, .profile-row { padding: 16px 18px; }
 .profile-panel p { color: var(--rail-muted); line-height: 1.5; font-size: 14px; }
 .profile-panel p + p { margin-top: 10px; }
-.profile-panel h3 { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+.profile-panel h3 { font-size: 14px; font-weight: var(--weight-medium); margin: 0 0 4px; }
 #panel-services { padding: 0; background: var(--rail-card); }
 .profile-details { margin-top: 10px; background: var(--rail-card); }
 .profile-row { background: transparent; }
-.profile-row h3 { font-weight: 500; }
+.profile-row h3 { font-weight: var(--weight-medium); }
 .profile-row p { font-size: 16px; font-weight: 400; }
 .profile-panel a { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 .profile-panel blockquote { font-size: 17px; margin: 0; }
@@ -1649,7 +1675,7 @@ main { container: portfolio-main / inline-size; }
 
 .group + .group { margin-top: clamp(42px, 5vw, 76px); }
 .group-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.58fr); align-items:start; gap:24px; border-top:1px solid var(--rule); padding:28px 0 30px; }
-.group-head h3 { max-width:13ch; font-size:clamp(26px,2.4vw,44px); font-weight:500; line-height:1.15; letter-spacing:-.045em; }
+.group-head h3 { max-width:13ch; font-size:clamp(26px,2.4vw,44px); font-weight: var(--weight-medium); line-height:1.15; letter-spacing:-.045em; }
 .group-summary { white-space:pre-line; max-width:100%; justify-self:start; color:var(--quiet); font-size:15px; line-height:1.55; }
 .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 20px; align-items:start; }
 .card { grid-column:span 1; }
@@ -1661,7 +1687,7 @@ main { container: portfolio-main / inline-size; }
 .card-foot { display:block; padding-top:10px; }
 .card-foot > span:first-child { display:grid; gap:5px; }
 .card-foot .code,.card .arrow { display:none; }
-.card-title { display:block; font-size:17px; font-weight:500; }
+.card-title { display:block; font-size:17px; font-weight: var(--weight-medium); }
 .group-product .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .group-branding .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .group-product .card.wide,.group-branding .card.wide { grid-column:1/-1; }
