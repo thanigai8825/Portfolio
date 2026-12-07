@@ -60,8 +60,14 @@ library.forEach((group) => {
 // Filters jump to a category; the pill of the category in view stays active.
 const filters = $(".filters");
 const bar = $(".work-bar");
+const filterScroller = $(".library-head");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let manualUntil = 0;
+let activeFilter = library[0].id;
+
+function barTop() {
+  return parseFloat(getComputedStyle(bar).top) || 0;
+}
 
 library.forEach((group, index) => {
   const btn = el("button", "filter");
@@ -76,7 +82,7 @@ library.forEach((group, index) => {
   btn.addEventListener("click", () => {
     setActiveFilter(group.id);
     const section = document.getElementById(group.id);
-    const top = section.getBoundingClientRect().top + window.scrollY - bar.offsetHeight + 1;
+    const top = section.getBoundingClientRect().top + window.scrollY - barTop() - bar.offsetHeight + 1;
     // Ignore scroll-driven updates while the page travels to this section.
     manualUntil = performance.now() + 1200;
     window.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
@@ -86,12 +92,25 @@ library.forEach((group, index) => {
 
 function setActiveFilter(id) {
   $$(".filter", filters).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
+  if (id === activeFilter) return;
+  activeFilter = id;
+  const selected = $(`.filter[data-filter="${id}"]`, filters);
+  const viewport = filterScroller.getBoundingClientRect();
+  const item = selected.getBoundingClientRect();
+  const offset = item.left < viewport.left
+    ? item.left - viewport.left
+    : item.right > viewport.right
+      ? item.right - viewport.right
+      : 0;
+  if (offset) {
+    filterScroller.scrollBy({ left: offset, behavior: reduceMotion.matches ? "instant" : "smooth" });
+  }
 }
 
 function syncActiveFilter() {
   bar.classList.toggle("is-stuck", bar.getBoundingClientRect().top <= 0);
   if (performance.now() < manualUntil) return;
-  const line = bar.offsetHeight + 40;
+  const line = bar.getBoundingClientRect().bottom + 1;
   let current = library[0].id;
   $$(".category", projects).forEach((section) => {
     if (section.getBoundingClientRect().top <= line) current = section.id;
@@ -101,7 +120,6 @@ function syncActiveFilter() {
 window.addEventListener("scroll", syncActiveFilter, { passive: true });
 window.addEventListener("resize", syncActiveFilter);
 syncActiveFilter();
-window.addEventListener("scroll", syncActiveFilter, { passive: true });
 
 // Services panel: each service has a title and a one-line description.
 const services = [
@@ -118,35 +136,59 @@ services.forEach((service) => {
   serviceList.append(item);
 });
 
-// Reviews: one quotation per entry in `reviews`. Add approved quotes here.
+// The additional entries are placeholder copy until real testimonials are supplied.
 const reviews = [
   {
     text: "I expected a website and got a calmer business. The first drop sold out before lunch.",
     name: "Sushanth",
     role: "Head of Product, Tally Money",
+    avatar: "assets/review-sushanth.png",
   },
+  { text: "The new product flow made the whole experience feel simpler and more considered.", name: "Sample client 01", role: "Placeholder testimonial", initials: "01" },
+  { text: "Our website finally gives people a clear sense of what we do and why it matters.", name: "Sample client 02", role: "Placeholder testimonial", initials: "02" },
+  { text: "The visual system brought consistency to every touchpoint without losing our personality.", name: "Sample client 03", role: "Placeholder testimonial", initials: "03" },
 ];
-const reviewText = $(".review-text");
-const reviewName = $(".review-name");
-const reviewRole = $(".review-role");
+const reviewTrack = $(".review-track");
 const reviewDots = $(".review-dots");
 const reviewPrev = $(".review-prev");
 const reviewNext = $(".review-next");
 let reviewIndex = 0;
-reviews.forEach(() => reviewDots.append(el("i")));
+let reviewTimer;
+reviews.forEach((review) => {
+  const slide = el("div", "review-slide");
+  const byline = el("div", "byline");
+  const avatar = review.avatar ? el("img", "review-avatar") : el("span", "review-avatar review-avatar-placeholder", review.initials);
+  if (review.avatar) {
+    avatar.src = review.avatar;
+    avatar.alt = "";
+  }
+  const person = el("div");
+  person.append(el("h3", "review-name", review.name), el("p", "review-role", review.role));
+  byline.append(avatar, person);
+  slide.append(el("blockquote", "review-text", review.text), byline);
+  reviewTrack.append(slide);
+  reviewDots.append(el("i"));
+});
 function showReview(index) {
   reviewIndex = (index + reviews.length) % reviews.length;
-  const review = reviews[reviewIndex];
-  reviewText.textContent = review.text;
-  reviewName.textContent = review.name;
-  reviewRole.textContent = review.role;
+  reviewTrack.style.transform = `translateX(-${reviewIndex * 100}%)`;
+  $$(".review-slide", reviewTrack).forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== reviewIndex)));
   $$("i", reviewDots).forEach((dot, i) => dot.classList.toggle("is-active", i === reviewIndex));
-  const single = reviews.length < 2;
-  reviewPrev.disabled = single;
-  reviewNext.disabled = single;
 }
-reviewPrev.addEventListener("click", () => showReview(reviewIndex - 1));
-reviewNext.addEventListener("click", () => showReview(reviewIndex + 1));
+function updateReviewAutoplay() {
+  clearInterval(reviewTimer);
+  const menuButton = $(".menu-toggle");
+  const menuVisible = getComputedStyle(menuButton).display !== "none";
+  if (document.hidden || $("#tab-reviews").getAttribute("aria-selected") !== "true" || (menuVisible && menuButton.getAttribute("aria-expanded") !== "true")) return;
+  reviewTimer = setInterval(() => showReview(reviewIndex + 1), 3000);
+}
+function moveReview(step) {
+  showReview(reviewIndex + step);
+  updateReviewAutoplay();
+}
+reviewPrev.addEventListener("click", () => moveReview(-1));
+reviewNext.addEventListener("click", () => moveReview(1));
+document.addEventListener("visibilitychange", updateReviewAutoplay);
 showReview(0);
 
 // Profile tabs
@@ -181,6 +223,7 @@ function selectTab(active, focus = false) {
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
   });
   moveIndicator();
+  updateReviewAutoplay();
   if (focus) active.focus();
 }
 tabs.forEach((tab, index) => {
@@ -196,10 +239,28 @@ tabs.forEach((tab, index) => {
 // Menu (tablet and phone): shows the profile tabs that sit in the rail on desktop.
 const menu = $(".menu-toggle");
 const details = $("#profile-details");
+const rail = $(".rail");
+let savedScrollY = 0;
 function setMenu(open) {
+  const wasOpen = menu.getAttribute("aria-expanded") === "true";
+  if (open === wasOpen) return;
   menu.setAttribute("aria-expanded", String(open));
   details.classList.toggle("is-open", open);
-  if (open) moveIndicator(false);
+  rail.classList.toggle("is-menu-open", open);
+  if (open) {
+    savedScrollY = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.width = "100%";
+    moveIndicator(false);
+  } else {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, savedScrollY);
+    syncActiveFilter();
+  }
+  updateReviewAutoplay();
 }
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 document.addEventListener("keydown", (event) => {
@@ -216,6 +277,9 @@ $("[data-about]").addEventListener("click", () => {
 });
 
 // Keep the pill aligned when the layout or fonts change.
-window.addEventListener("resize", () => moveIndicator(false));
+window.addEventListener("resize", () => {
+  if (window.innerWidth >= 1100) setMenu(false);
+  moveIndicator(false);
+});
 document.fonts?.ready.then(() => moveIndicator(false));
 moveIndicator(false);

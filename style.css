@@ -233,6 +233,13 @@ button {
 }
 .menu-toggle {
   display: none;
+  background: #f5f5f5;
+  color: #161616;
+  font-weight: 400;
+  box-shadow: none;
+}
+.menu-toggle:hover {
+  background: #ebebeb;
 }
 
 .contact-row {
@@ -400,7 +407,7 @@ button {
 .service {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -426,6 +433,25 @@ button {
   height: 24px;
   opacity: 0.6;
 }
+.review-viewport {
+  overflow: hidden;
+}
+.review-track {
+  display: flex;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.review-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-track {
+    transition: none;
+  }
+}
 .review-text {
   font-size: 18px;
   font-weight: 700;
@@ -440,6 +466,15 @@ button {
   width: 48px;
   height: 48px;
   border-radius: 50%;
+  object-fit: cover;
+}
+.review-avatar-placeholder {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
 }
 .review-name {
   font-size: 16px;
@@ -458,16 +493,18 @@ button {
 }
 .review-dots {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 7px;
 }
 .review-dots i {
-  width: 6px;
+  width: 9px;
   height: 6px;
-  border-radius: 6px;
-  background: #d4d4d4;
+  border-radius: 100px;
+  background: #e8e8e8;
+  transition: width 300ms ease, background-color 300ms ease;
 }
 .review-dots i.is-active {
-  width: 24px;
+  width: 37px;
   background: var(--ink);
 }
 .review-arrows {
@@ -509,8 +546,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 20;
-  margin: 0 -16px;
-  padding: 0 16px 15px;
+  padding: 0 0 15px;
   background: var(--white);
   border-bottom: 1px solid var(--rule);
 }
@@ -574,7 +610,7 @@ button {
 .hero {
   margin-bottom: 22px;
   overflow: hidden;
-  aspect-ratio: 1528 / 836;
+  height: calc(100dvh - 40px);
   background: var(--surface);
 }
 .hero video {
@@ -741,6 +777,9 @@ button {
 /* ---------- Tablet (iPad 2) ---------- */
 @media (max-width: 1099px) {
   :root {
+    --mobile-header-height: 90px;
+  }
+  :root {
     --design-width: 712;
   }
   .frame {
@@ -754,11 +793,20 @@ button {
     height: auto;
     overflow: visible;
   }
+  .rail-inner {
+    padding-top: var(--mobile-header-height);
+  }
   .profile {
-    padding: 40px 20px 0;
+    padding: 0 20px;
   }
   .profile-top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: var(--mobile-header-height);
     align-items: center;
+    padding: 20px;
+    background: var(--white);
   }
   .identity {
     align-items: center;
@@ -775,8 +823,44 @@ button {
   .menu-toggle {
     display: inline-flex;
   }
+  .menu-toggle[aria-expanded="true"] svg path {
+    d: path("M4 4l12 12M16 4L4 16");
+  }
   .intro {
     max-width: 555px;
+  }
+  .rail:not(.is-menu-open) .intro,
+  .rail:not(.is-menu-open) .contact-row {
+    display: none;
+  }
+  .rail.is-menu-open {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--white);
+  }
+  .rail.is-menu-open .rail-inner {
+    min-height: 100%;
+    padding-top: calc(var(--mobile-header-height) + 40px);
+  }
+  .rail.is-menu-open .profile {
+    gap: 0;
+  }
+  .rail.is-menu-open .contact-row {
+    padding: 32px 20px 0;
+  }
+  .rail.is-menu-open .details {
+    padding: 48px 20px 40px;
+  }
+  .rail.is-menu-open .tabs {
+    margin: 0;
+  }
+  .rail.is-menu-open .panel {
+    margin: 0;
+    padding: 28px 6px;
   }
   .contact-row {
     padding-top: 24px;
@@ -790,9 +874,10 @@ button {
   }
 
   .main {
-    padding: 40px 16px 20px;
+    padding: 20px 16px;
   }
   .work-bar {
+    top: var(--mobile-header-height);
     padding-bottom: 24px;
   }
   .library-head {
@@ -813,7 +898,8 @@ button {
     line-height: 1.5;
   }
   .hero {
-    aspect-ratio: 712 / 443;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .hero video {
     object-position: 50% 100%;
@@ -871,6 +957,55 @@ button {
 @media (max-width: 599px) {
   :root {
     --design-width: 358;
+    --mobile-header-height: 76px;
+  }
+  .profile-top {
+    padding: 12px 16px;
+  }
+  .identity {
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+  }
+  .name {
+    margin-top: 0;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .menu-toggle,
+  .btn-dark {
+    font-size: 14px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .tabs [role="tab"],
+  .panel,
+  .panel h3,
+  .service h3,
+  .service p {
+    font-size: 13px;
+  }
+  .review-text {
+    font-size: 16px;
+  }
+  .rail.is-menu-open .rail-inner {
+    padding-top: calc(var(--mobile-header-height) + 28px);
+  }
+  .rail.is-menu-open .profile {
+    padding: 0 20px;
+  }
+  .rail.is-menu-open .contact-row {
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 28px 20px 0;
+  }
+  .rail.is-menu-open .details {
+    padding: 40px 20px;
   }
   .frame {
     --h: var(--h-m);
@@ -878,12 +1013,8 @@ button {
   .intro {
     max-width: 350px;
   }
-  .hero {
-    aspect-ratio: 358 / 188;
-  }
   .library-head {
     gap: 40px;
-    margin-right: -16px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -892,6 +1023,9 @@ button {
   }
   .library-head h1 {
     flex: none;
+    font-size: 14px;
+  }
+  .filter {
     font-size: 16px;
   }
   .filters {
@@ -911,14 +1045,19 @@ button {
     padding-top: 12px;
   }
   .category-title {
+    font-size: 28px;
     line-height: 1.2;
+  }
+  .card-title,
+  .card-brief {
+    font-size: 14px;
   }
   .category .grid {
     --cols: 1;
   }
   .category-motion .card-title,
   .category-motion .card-brief {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .footer-grid {
@@ -942,6 +1081,12 @@ button {
     margin-left: -12px;
   }
   .footer-col ul {
-    font-size: 18px;
+    font-size: 16px;
+  }
+  .footer-col h2 {
+    font-size: 16px;
+  }
+  .back-top {
+    font-size: 14px;
   }
 }
