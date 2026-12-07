@@ -15,21 +15,18 @@ const library = [
     id: "product",
     name: "Product &\nUI/UX Design",
     short: "Product",
-    summary: "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod in nulla",
     slots: [slot([420, 346, 320]), slot([420, 346, 320])],
   },
   {
     id: "website",
     name: "Website Design &\nDevelopment",
     short: "Website",
-    summary: "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod in nulla",
     slots: [slot([240, 380, 320]), slot([269, 400, 320]), slot([346, 327, 320]), slot([240, 400, 320])],
   },
   {
     id: "branding",
     name: "Branding &\nVisual Design",
     short: "Branding",
-    summary: "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod in nulla",
     feature: {
       image: "assets/work-branding-feature.webp",
       alt: "Booking app screen on a phone resting on a dark metal stand",
@@ -46,7 +43,6 @@ const library = [
     id: "motion",
     name: "Motion &\nCreative Design",
     short: "Motion",
-    summary: "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod in nulla",
     slots: [slot([346, 200, 360]), slot([346, 200, 360]), slot([346, 200, 360])],
   },
 ];

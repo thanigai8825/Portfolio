@@ -44,7 +44,7 @@ library.forEach((group) => {
   section.id = group.id;
   section.dataset.category = group.id;
   const head = el("div", "category-head");
-  head.append(el("h2", "category-title", group.name), el("p", "category-summary", group.summary));
+  head.append(el("h2", "category-title", group.name));
   section.append(head);
   if (group.feature) {
     const feature = frame(group.feature);
@@ -57,33 +57,37 @@ library.forEach((group) => {
   projects.append(section);
 });
 
-// Filters
+// Filters jump to a category; the pill of the category in view stays active.
 const filters = $(".filters");
-const options = [{ id: "all", short: "All" }, ...library];
-options.forEach((option, index) => {
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+library.forEach((group, index) => {
   const btn = el("button", "filter");
   btn.type = "button";
-  btn.dataset.filter = option.id;
+  btn.dataset.filter = group.id;
   btn.setAttribute("aria-pressed", String(index === 0));
-  if (option.id === "all") {
-    btn.insertAdjacentHTML(
-      "beforeend",
-      '<img src="assets/filter-folder.svg" width="20" height="20" alt="" aria-hidden="true">'
-    );
-  }
-  btn.append(el("span", null, option.short));
+  btn.insertAdjacentHTML(
+    "beforeend",
+    '<img src="assets/filter-folder.svg" width="20" height="20" alt="" aria-hidden="true">'
+  );
+  btn.append(el("span", null, group.short));
   btn.addEventListener("click", () => {
-    $$(".filter", filters).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    $$(".category", projects).forEach((section) => {
-      section.hidden = option.id !== "all" && section.dataset.category !== option.id;
-    });
-    if (option.id !== "all") {
-      const target = document.getElementById(option.id);
-      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }
+    setActiveFilter(group.id);
+    document.getElementById(group.id).scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
   });
   filters.append(btn);
 });
+function setActiveFilter(id) {
+  $$(".filter", filters).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
+}
+function syncActiveFilter() {
+  const line = window.innerHeight * 0.35;
+  let current = library[0].id;
+  $$(".category", projects).forEach((section) => {
+    if (section.getBoundingClientRect().top <= line) current = section.id;
+  });
+  setActiveFilter(current);
+}
+window.addEventListener("scroll", syncActiveFilter, { passive: true });
 
 // Services panel uses the category names.
 const services = $(".service-list");
