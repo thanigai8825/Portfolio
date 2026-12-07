@@ -6,197 +6,119 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Thanigaivel V is an independent multidisciplinary designer based in India, working worldwide across digital products, websites, visual identities and motion."
+      content="Thanigai is an independent multidisciplinary designer in India, designing products, websites and visual identities for teams worldwide."
     />
     <title>Thanigai — Independent Designer</title>
     <link rel="icon" href="assets/mark.svg?v=neutral" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=footer-layout-2" />
-    <script src="library.js?v=work-summaries-5" defer></script>
-    <script src="portfolio.js?v=work-summaries-2" defer></script>
-
+    <link rel="preload" href="assets/aeonik-trial/AeonikTRIAL-Regular.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="assets/aeonik-trial/AeonikTRIAL-Bold.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="style.css?v=figma-1" />
+    <script src="library.js?v=figma-1" defer></script>
+    <script src="portfolio.js?v=figma-1" defer></script>
   </head>
   <body id="top">
-    <a target="_blank" rel="noopener" class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="layout">
-      <aside class="rail profile-rail" aria-label="Designer profile">
-        <div id="rail-content">
-          <header class="profile-card">
+      <aside class="rail" aria-label="Designer profile">
+        <div class="rail-inner">
+          <header class="profile">
             <div class="profile-top">
-              <div id="portrait" class="portrait" aria-hidden="true"><span>Tv.</span></div>
-              <h2>Thanigai</h2></div>
-            <p>Independent multidisciplinary designer in India. <br>I design products, websites and visual identities for teams worldwide.</p>
-            <div class="profile-contact-row">
-            <div class="profile-actions">
-              <a target="_blank" rel="noopener" href="https://calendly.com/thanigaivel8825/design-meet">Get in touch <img class="contact-icon" src="assets/hero-contact.svg" alt=""></a>
+              <div class="identity">
+                <span class="avatar"><img src="assets/profile-avatar.webp" width="240" height="240" alt="Portrait of Thanigai" /></span>
+                <p class="name">Thanigai</p>
+              </div>
+              <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="profile-details">
+                Menu
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.75 7.5h12.5M3.75 12.5h12.5" stroke="#fafaf9" stroke-width="1.25" stroke-linecap="round"/></svg>
+              </button>
             </div>
-            </div>
+            <p class="intro">Independent multidisciplinary designer in India. I design products, websites and visual identities for teams worldwide.</p>
           </header>
-          <div class="profile-details">
-            <div class="profile-tabs" role="tablist" aria-label="Profile details">
-              <button role="tab" id="tab-bio" aria-selected="true" aria-controls="panel-bio">About</button>
-              <button role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experience</button>
+          <div class="contact-row">
+            <a class="btn-dark" href="https://calendly.com/thanigaivel8825/design-meet" target="_blank" rel="noopener">
+              Get in touch
+              <span class="btn-icon" aria-hidden="true"><img src="assets/hero-contact.svg" alt="" /></span>
+            </a>
+            <div class="socials">
+              <a href="mailto:thanigaivel8825@gmail.com" aria-label="Send email"><img src="assets/profile-email.svg" alt="" /></a>
+              <a href="https://www.linkedin.com/in/thanigaivel8825/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><img src="assets/hero-linkedin.svg" alt="" /></a>
+              <a href="https://www.instagram.com/worth.story/" target="_blank" rel="noopener" aria-label="Instagram profile"><img src="assets/hero-instagram.svg" alt="" /></a>
+            </div>
+          </div>
+          <div class="details" id="profile-details">
+            <div class="tabs" role="tablist" aria-label="Profile details">
+              <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about">About</button>
+              <button role="tab" id="tab-work" aria-selected="false" aria-controls="panel-work" tabindex="-1">Work</button>
               <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
               <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
             </div>
-            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-bio" aria-labelledby="tab-bio">
-              <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive&nbsp;form.</p>
-              <p>I'm passionate about creating beautiful products that empower people.</p>
-              <a target="_blank" rel="noopener" class="story-link" href="#about">Know my story...</a>
+            <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
+              <div class="panel-copy">
+                <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive form.</p>
+                <p>I'm passionate about creating beautiful products that empower people.</p>
+              </div>
+              <a class="story-link" href="https://www.linkedin.com/in/thanigaivel8825/" target="_blank" rel="noopener">Know my story...</a>
             </section>
-            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-services" aria-labelledby="tab-services" hidden></section>
-            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-experience" aria-labelledby="tab-experience" hidden>
-              <div class="profile-row"><div><h3>Independent product designer</h3><p>Self-employed</p></div><span>2025 – Now</span></div>
-              <div class="profile-row"><div><h3>Senior product designer</h3><p>Quanta Labs</p></div><span>2024 – 2025</span></div>
+            <section class="panel" role="tabpanel" id="panel-work" aria-labelledby="tab-work" tabindex="0" hidden>
+              <div class="row"><div><h3>Independent product designer</h3><p>Self-employed</p></div><span>2025 – Now</span></div>
+              <div class="row"><div><h3>Senior product designer</h3><p>Quanta Labs</p></div><span>2024 – 2025</span></div>
             </section>
-            <section class="profile-panel" role="tabpanel" tabindex="0" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
-              <img class="review-quotes" src="assets/review-quotes.svg" alt="">
+            <section class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" tabindex="0" hidden>
+              <ul class="service-list"></ul>
+            </section>
+            <section class="panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
               <blockquote>I expected a website and got a calmer business. The first drop sold out before lunch.</blockquote>
-              <div class="review-byline">
-                <span class="review-avatar"><img src="assets/review-sushanth.png" alt=""></span>
+              <div class="byline">
+                <img src="assets/review-sushanth.png" width="36" height="36" alt="" />
                 <div><h3>Sushanth</h3><p>Head of Product, Tally Money</p></div>
               </div>
-              <div class="review-controls">
-                <div class="review-position" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <div class="review-arrows">
-                  <button type="button" disabled aria-label="Previous review"><img src="assets/review-arrow.svg" alt=""></button>
-                  <button type="button" disabled aria-label="Next review"><img src="assets/review-arrow.svg" alt=""></button>
-                </div>
-              </div>
             </section>
           </div>
-          <div class="profile-foot"><span>© Thanigaivel V</span><div class="profile-links"><a target="_blank" rel="noopener" href="mailto:thanigaivel8825@gmail.com" aria-label="Send email"><img src="assets/profile-email.svg" alt=""></a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/thanigaivel8825/" aria-label="LinkedIn profile"><img src="assets/hero-linkedin.svg" alt=""></a><a target="_blank" rel="noopener" href="https://www.instagram.com/worth.story/" aria-label="Instagram profile"><img src="assets/hero-instagram.svg" alt=""></a></div></div></div></aside>
-      <main id="main">
-        <header class="work-nav">
-            <div class="section-head">
-              <h1 id="work-title">Work library</h1></div>
-            <div
-              class="filters"
-              role="group"
-              aria-label="Filter the library"
-            ></div>
-            <p class="sr" id="result-count" role="status"></p>
-        </header>
-        <section class="work" id="work" aria-label="Portfolio work">
-          <div class="work-intro">
-            <div class="hero-media">
-              <video id="showreel" autoplay muted loop playsinline preload="auto"
-                poster="assets/hero-showreel.jpg" aria-label="Portfolio showreel">
-                <source src="assets/hero-showreel.mp4" type="video/mp4">
-                <a target="_blank" rel="noopener" href="assets/hero-showreel.mp4">Open Portfolio showreel</a>
-              </video>
-            </div>
+        </div>
+      </aside>
+
+      <main id="main" class="main">
+        <section class="library" aria-labelledby="work-title">
+          <div class="library-head">
+            <h1 id="work-title">Work library</h1>
+            <div class="filters" role="group" aria-label="Filter the library"></div>
           </div>
-          <div id="projects"></div>
+          <figure class="hero">
+            <img src="assets/work-hero.webp" width="1600" height="900" alt="Velzity identity: a figure looking up at a painted starfield beneath the Velzity mark" />
+          </figure>
         </section>
-        <section id="approach" class="editorial">
-          <p class="kicker">Design philosophy</p>
-          <h2>Start with the decision<br /><em>someone needs to make.</em></h2>
-          <div class="process">
-            <div>
-              <h3>Understand the business</h3>
-              <p>
-                Before I draw, I ask what needs to change. Who is this for? What
-                do they need to understand, choose or do?
-              </p>
-            </div>
-            <div>
-              <h3>Make it tangible</h3>
-              <p>
-                A sketch, a prototype or a few seconds of motion gives us
-                something specific to discuss. That’s where the useful questions
-                begin.
-              </p>
-            </div>
-            <div>
-              <h3>Follow it through</h3>
-              <p>
-                I carry the idea into the details, from responsive layouts and
-                states to the files your team will use next.
-              </p>
-            </div>
+
+        <div id="projects" class="projects"></div>
+
+        <footer class="site-footer" id="contact">
+          <div class="footer-grid">
+            <section class="footer-col footer-contact">
+              <h2>Contact</h2>
+              <ul>
+                <li>Bangalore / India</li>
+                <li><a href="mailto:thanigaivel8825@gmail.com">thanigaivel8825@gmail.com</a></li>
+                <li><a href="https://calendly.com/thanigaivel8825/design-meet" target="_blank" rel="noopener">Book a call</a></li>
+              </ul>
+            </section>
+            <nav class="footer-col footer-sitemap" aria-label="Sitemap">
+              <h2>Sitemap</h2>
+              <ul>
+                <li><a href="#top">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#profile-details" data-about>About Me</a></li>
+              </ul>
+            </nav>
+            <nav class="footer-col footer-links" aria-label="Social links">
+              <h2>Links</h2>
+              <ul>
+                <li><a href="https://www.instagram.com/worth.story/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/in/thanigaivel8825/" target="_blank" rel="noopener">LinkedIn</a></li>
+              </ul>
+            </nav>
+            <a class="back-top" href="#top">Back to top <img src="assets/review-arrow.svg" width="14" height="11" alt="" /></a>
           </div>
-        </section>
-        <section id="services" class="editorial">
-          <p class="kicker">Capabilities</p>
-          <h2>Ways we can work together.</h2>
-          <div id="capabilities"></div>
-        </section>
-        <section id="about" class="editorial about">
-          <div>
-            <p class="kicker">About me</p>
-            <h2>Thanigaivel V</h2>
-            <p class="location">
-              Based in India.<br />Working with clients worldwide.
-            </p>
-          </div>
-          <div class="about-copy">
-            <p>I work with founders and teams to give their products, brands and ideas a clear, distinctive&nbsp;form.</p>
-            <p>I'm passionate about creating beautiful products that empower people.</p>
-            <a target="_blank" rel="noopener"
-              class="inline"
-              href="https://www.linkedin.com/in/thanigaivel8825/"
-              >Find me on LinkedIn <span class="ne" aria-hidden="true"></span
-            ></a>
-          </div>
-        </section>
-        <section id="testimonials" class="editorial" hidden>
-          <p class="kicker">Client perspectives</p>
-          <h2>In their words.</h2>
-          <div id="quotes"></div>
-        </section>
-        <footer id="contact" class="portfolio-footer">
-          <section>
-            <h2>Contact</h2>
-            <ul>
-              <li>Bangalore / India</li>
-              <li><a href="mailto:thanigaivel8825@gmail.com" target="_blank" rel="noopener">thanigaivel8825@gmail.com</a></li>
-              <li><a href="https://calendly.com/thanigaivel8825/design-meet" target="_blank" rel="noopener">Book a call</a></li>
-            </ul>
-          </section>
-          <nav aria-label="Sitemap">
-            <h2>Sitemap</h2>
-            <ul>
-              <li><a href="#top">Home</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#about">About Me</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Social links">
-            <h2>Links</h2>
-            <ul>
-              <li><a href="https://www.instagram.com/worth.story/" target="_blank" rel="noopener">Instagram</a></li>
-              <li><a href="https://www.linkedin.com/in/thanigaivel8825/" target="_blank" rel="noopener">LinkedIn</a></li>
-            </ul>
-          </nav>
-          <a class="portfolio-back-top" href="#top">Back to top <img src="assets/review-arrow.svg" alt=""></a>
         </footer>
       </main>
     </div>
-    <nav class="bottom-work-nav" aria-label="Work library navigation">
-      <button class="bottom-work-toggle" type="button" aria-expanded="false" aria-controls="bottom-work-options">
-        <span class="bottom-work-label">
-          <picture class="bottom-work-orb">
-            <source media="(width < 1200px) and (prefers-reduced-motion: no-preference)" srcset="assets/work-orb.webp">
-            <img src="assets/work-orb-poster.webp" width="18" height="18" alt="">
-          </picture>
-          Work library
-        </span>
-        <img class="bottom-work-caret" src="assets/work-caret.svg" width="18" height="18" alt="">
-      </button>
-      <div class="bottom-work-options" id="bottom-work-options" hidden></div>
-    </nav>
-    <dialog id="detail" aria-labelledby="detail-title">
-      <div class="dialog-bar">
-        <span class="kicker">Library record</span
-        ><button type="button" class="close" aria-label="Close project">
-          ×
-        </button>
-      </div>
-      <div id="detail-body"></div>
-      <div class="dialog-foot">
-        <button id="previous">← Previous</button
-        ><button id="next">Next project →</button>
-      </div>
-    </dialog>
   </body>
 </html>
