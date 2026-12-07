@@ -47,6 +47,7 @@
           </div>
           <div class="details" id="profile-details">
             <div class="tabs" role="tablist" aria-label="Profile details">
+              <span class="tab-indicator" aria-hidden="true"></span>
               <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about">About</button>
               <button role="tab" id="tab-work" aria-selected="false" aria-controls="panel-work" tabindex="-1">Work</button>
               <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
@@ -66,11 +67,19 @@
             <section class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" tabindex="0" hidden>
               <ul class="service-list"></ul>
             </section>
-            <section class="panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
-              <blockquote>I expected a website and got a calmer business. The first drop sold out before lunch.</blockquote>
+            <section class="panel panel-reviews" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+              <img class="review-mark" src="assets/review-quotes.svg" width="24" height="24" alt="" />
+              <blockquote class="review-text"></blockquote>
               <div class="byline">
-                <img src="assets/review-sushanth.png" width="36" height="36" alt="" />
-                <div><h3>Sushanth</h3><p>Head of Product, Tally Money</p></div>
+                <img src="assets/review-sushanth.png" width="48" height="48" alt="" class="review-avatar" />
+                <div><h3 class="review-name"></h3><p class="review-role"></p></div>
+              </div>
+              <div class="review-controls">
+                <div class="review-dots" aria-hidden="true"></div>
+                <div class="review-arrows">
+                  <button type="button" class="review-prev" aria-label="Previous review"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                  <button type="button" class="review-next" aria-label="Next review"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                </div>
               </div>
             </section>
           </div>
@@ -78,15 +87,20 @@
       </aside>
 
       <main id="main" class="main">
-        <section class="library" aria-labelledby="work-title">
+        <section class="library" aria-label="Work library intro">
+          <figure class="hero">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/work-hero.webp"
+              aria-label="Hero video">
+              <source src="assets/work-hero.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </section>
+        <div class="work-bar">
           <div class="library-head">
             <h1 id="work-title">Work library</h1>
             <div class="filters" role="group" aria-label="Filter the library"></div>
           </div>
-          <figure class="hero">
-            <img src="assets/work-hero.webp" width="1600" height="900" alt="Velzity identity: a figure looking up at a painted starfield beneath the Velzity mark" />
-          </figure>
-        </section>
+        </div>
 
         <div id="projects" class="projects"></div>
 
