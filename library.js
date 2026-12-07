@@ -1,90 +1,48 @@
-// Add a local portrait path and approved client quotations when available.
-const profile = { portrait: "assets/thanigaivel-portrait.png", testimonials: [] };
+// Work library content.
+// Each category renders as one section of the work list, in this order.
+// A slot takes: title, brief, image (path in assets/), alt, and h: [desktop, tablet, phone]
+// card heights in pixels, taken from the Figma designs. Leave image empty for a grey placeholder.
+// imageOnly: true shows the frame without a title or brief.
+const PLACEHOLDER_BRIEF =
+  "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod";
 
-// Each slot accepts a title, a brief, media, and optional case-study notes.
-// For video use {type: 'video', src: 'assets/film.mp4', alt: '...', poster: '...', captions: 'assets/captions.vtt'}.
-// Use layout: 'wide' for a full-row feature, or aspect: 'portrait' for vertical work.
-function projectSlot(number) {
-  return {
-    number,
-    title: "",
-    brief: "",
-    aspect: "landscape",
-    layout: "standard",
-    media: [],
-    context: "",
-    opportunity: "",
-    contribution: "",
-    approach: "",
-    execution: "",
-    impact: "",
-  };
+function slot(h, extra = {}) {
+  return { title: "Project Name", brief: PLACEHOLDER_BRIEF, image: "", alt: "", h, ...extra };
 }
+
 const library = [
   {
-    name: "Product & UI/UX Design",
+    id: "product",
+    name: "Product &\nUI/UX Design",
     short: "Product",
-    summary: "Web and mobile apps, from first sketch to launch.",
-    workSummary: "Product design that makes complex tasks feel simple,\nfrom the first use to the hundredth.",
-    code: "P",
-    slots: [
-      {},
-      {},
-    ],
-    color: "#f5f5f5",
+    slots: [slot([420, 346, 320]), slot([420, 346, 320])],
   },
   {
-    name: "Website Design & Development",
+    id: "website",
+    name: "Website Design &\nDevelopment",
     short: "Website",
-    summary: "Responsive websites and Framer builds.",
-    workSummary: "Advanced visual elements and interactions\nlet visitors see what your business can do as they explore.",
-    code: "W",
-    slots: [
-      {},
-      {},
-      {},
-      {},
-    ],
-    color: "#ededed",
+    slots: [slot([240, 380, 320]), slot([269, 400, 320]), slot([346, 327, 320]), slot([240, 400, 320])],
   },
   {
-    name: "Branding & Visual Design",
+    id: "branding",
+    name: "Branding &\nVisual Design",
     short: "Branding",
-    summary: "Visual identities and pitch decks.",
-    workSummary: "Colour, type and imagery that make your brand\neasy to spot and hard to forget.",
-    code: "B",
+    feature: {
+      image: "assets/work-branding-feature.webp",
+      alt: "Booking app screen on a phone resting on a dark metal stand",
+      h: [766, 394, 394],
+    },
     slots: [
-      { layout: "wide", feature: true },
-      {},
-      {},
-      {},
-      {},
+      slot([270, 291, 300], { imageOnly: true }),
+      slot([240, 360, 320]),
+      slot([284, 284, 300]),
+      slot([346, 346, 360]),
     ],
-    color: "#e6e6e6",
   },
   {
-    name: "Motion & Creative Design",
+    id: "motion",
+    name: "Motion &\nCreative Design",
     short: "Motion",
-    summary: "Motion graphics and product films.",
-    workSummary: "Animation and short films that give a story\nits own rhythm and character.",
-    code: "M",
-    slots: [
-      {},
-      {},
-      {},
-    ],
-    color: "#f0f0f0",
+    slots: [slot([346, 200, 360]), slot([346, 200, 360]), slot([346, 200, 360])],
   },
-].map((group) => ({
-  ...group,
-  projects: group.slots.map((slot, index) => ({
-    ...projectSlot(index + 1),
-    ...slot,
-  })),
-}));
-
-const services = [
-  library[0],
-  { name: "Design systems", summary: "Components and tokens in Figma and code.", color: "#f4f4f2" },
-  ...library.slice(1),
 ];
