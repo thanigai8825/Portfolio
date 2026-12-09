@@ -16,11 +16,21 @@ function setHeights(node, h) {
 
 function frame(item) {
   const box = el("div", "frame");
-  setHeights(box, item.h);
+  if (item.imageSize) {
+    box.style.height = "auto";
+    box.style.aspectRatio = `${item.imageSize.width} / ${item.imageSize.height}`;
+  } else {
+    setHeights(box, item.h);
+  }
   if (item.image) {
     const img = el("img");
     img.src = item.image;
     img.alt = item.alt || "";
+    if (item.imageSize) {
+      img.width = item.imageSize.width;
+      img.height = item.imageSize.height;
+      img.style.objectFit = "contain";
+    }
     img.loading = "lazy";
     img.decoding = "async";
     box.append(img);

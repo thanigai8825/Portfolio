@@ -18,6 +18,9 @@ const library = [
     slots: [
       slot([420, 346, 320], {
         title: "Rootally AI",
+        image: "assets/rootally-thumbnail.png",
+        alt: "Allycare’s health assessment dashboard on a phone",
+        imageSize: { width: 2262, height: 1260 },
         brief: "Help Allycare users complete health assessments and see how their mobility changes over time. Bring that same clarity to corporate reporting across locations.",
         href: "case-studies/rootally/",
       }),
