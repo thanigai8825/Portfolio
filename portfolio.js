@@ -16,9 +16,9 @@ function setHeights(node, h) {
 
 function frame(item) {
   const box = el("div", "frame");
-  if (item.imageSize) {
+  if (item.frameAspectRatio) {
     box.style.height = "auto";
-    box.style.aspectRatio = `${item.imageSize.width} / ${item.imageSize.height}`;
+    box.style.aspectRatio = item.frameAspectRatio;
   } else {
     setHeights(box, item.h);
   }

@@ -3,6 +3,7 @@
 // A slot takes: title, brief, image (path in assets/), alt, and h: [desktop, tablet, phone]
 // card heights in pixels, taken from the Figma designs. Leave image empty for a grey placeholder.
 // imageOnly: true shows the frame without a title or brief.
+// frameAspectRatio sets the frame shape independently of the image dimensions.
 const PLACEHOLDER_BRIEF =
   "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod";
 
@@ -18,9 +19,10 @@ const library = [
     slots: [
       slot([420, 346, 320], {
         title: "Rootally AI",
-        image: "assets/rootally-thumbnail.png",
+        image: "assets/rootally-thumbnail.png?v=iphone-wide",
         alt: "Allycare’s health assessment dashboard on a phone",
-        imageSize: { width: 2262, height: 1260 },
+        frameAspectRatio: "2262 / 1260",
+        imageSize: { width: 1508, height: 840 },
         brief: "Help Allycare users complete health assessments and see how their mobility changes over time. Bring that same clarity to corporate reporting across locations.",
         href: "case-studies/rootally/",
       }),

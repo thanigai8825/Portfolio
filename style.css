@@ -666,6 +666,15 @@ button {
 }
 a.card { text-decoration: none; }
 a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card[href="case-studies/rootally/"] .frame img {
+    transition: transform 280ms cubic-bezier(.16, 1, .3, 1);
+  }
+  .card[href="case-studies/rootally/"]:hover .frame img {
+    transform: scale(1.035);
+  }
+}
 .card-title {
   margin-top: 10px;
   font-size: 16px;
