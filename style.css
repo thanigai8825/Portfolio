@@ -33,7 +33,6 @@
   color-scheme: light;
   --ink: #161616;
   --muted: #7c7c7c;
-  --muted-soft: rgba(124, 124, 124, 0.6);
   --surface: #f5f5f5;
   --avatar-bg: #f6f6f6;
   --on-dark: #fafaf9;
@@ -354,12 +353,12 @@ button {
   gap: 21px;
 }
 .story-link {
-  color: var(--muted-soft);
+  color: var(--muted);
   text-decoration: underline;
   text-underline-position: from-font;
 }
 .story-link:hover {
-  color: var(--muted);
+  color: var(--ink);
 }
 .panel .row {
   display: flex;
@@ -687,6 +686,8 @@ button {
   display: flex;
   flex-direction: column;
 }
+a.card { text-decoration: none; }
+a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: underline; text-underline-offset: 3px; }
 .card-title {
   margin-top: 10px;
   font-size: 16px;

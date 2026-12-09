@@ -15,7 +15,10 @@ const library = [
     id: "product",
     name: "Product &\nUI/UX Design",
     short: "Product",
-    slots: [slot([420, 346, 320]), slot([420, 346, 320])],
+    slots: [
+      slot([420, 346, 320], { title: "Rootally AI", brief: "Health assessments, progress history and corporate reporting for Allycare.", href: "case-studies/rootally/" }),
+      slot([420, 346, 320], { title: "Velozity", brief: "" }),
+    ],
   },
   {
     id: "website",

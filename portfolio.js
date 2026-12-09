@@ -29,10 +29,12 @@ function frame(item) {
 }
 
 function card(item) {
-  const node = el("article", "card" + (item.imageOnly ? " card-image-only" : ""));
+  const node = el(item.href ? "a" : "article", "card" + (item.imageOnly ? " card-image-only" : ""));
+  if (item.href) node.href = item.href;
   node.append(frame(item));
   if (!item.imageOnly) {
-    node.append(el("h3", "card-title", item.title), el("p", "card-brief", item.brief));
+    node.append(el("h3", "card-title", item.title));
+    if (item.brief) node.append(el("p", "card-brief", item.brief));
   }
   return node;
 }
