@@ -166,7 +166,7 @@ button {
   white-space: nowrap;
 }
 .intro {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -680,6 +680,9 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   line-height: 1.5;
   color: var(--muted);
 }
+.card[href="case-studies/rootally/"] .card-brief {
+  font-size: 14px;
+}
 .category-website .card-brief,
 .category-branding .card-brief,
 .category-motion .card-brief {
@@ -958,9 +961,6 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   .menu-toggle,
   .btn-dark {
     font-size: 14px;
-  }
-  .intro {
-    font-size: 16px;
   }
   .tabs [role="tab"],
   .panel,
