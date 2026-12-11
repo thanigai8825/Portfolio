@@ -4,87 +4,143 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rootally AI — Product design by Thanigai</title>
-    <meta name="description" content="Thanigai’s work on Allycare’s health assessments, progress history and corporate reports, alongside Rootally AI’s website redesign and marketing materials.">
+    <meta name="description" content="How working at wellness camps shaped Thanigai’s redesign of Allycare’s first assessment, progress history and reporting for corporate teams.">
     <link rel="icon" href="../../assets/mark.svg">
     <link rel="preload" href="../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="../../style.css?v=portfolio-type-sizes">
-    <link rel="stylesheet" href="case.css?v=shared-section-labels">
+    <link rel="stylesheet" href="../../style.css?v=product-cards">
+    <link rel="stylesheet" href="../study.css">
+    <link rel="stylesheet" href="case.css?v=allycare-story">
+    <script src="../study.js" defer></script>
   </head>
-  <body class="study">
+  <body class="case-study rootally">
     <main>
-      <header class="cover">
+      <header class="hero-cover">
         <nav aria-label="Portfolio">
           <a href="../../#product">← Work library</a>
-          <span class="cover-category">Product &amp; UI/UX Design</span>
+          <span>Product &amp; UI/UX Design</span>
         </nav>
         <h1>Rootally AI</h1>
-        <div class="cover-screen" aria-hidden="true"></div>
+        <img src="media/allycare.png" width="4000" height="3000" fetchpriority="high"
+          alt="Allycare’s home screen and the starting point for a health assessment, shown on two phones.">
       </header>
 
-      <section id="overview" class="overview" aria-label="Project overview">
-        <div class="identity-column">
+      <div class="story">
+        <aside aria-label="Case study contents">
           <strong>Rootally AI</strong>
           <dl>
-            <dt>Industry</dt><dd>Digital health</dd>
             <dt>Product</dt><dd>Allycare</dd>
-            <dt>My role</dt><dd>Product designer</dd>
+            <dt>Role</dt><dd>Product designer</dd>
+            <dt>Industry</dt><dd>Digital health</dd>
           </dl>
-        </div>
-        <div class="summary">
-          <section>
+          <nav aria-label="Jump to a chapter">
+            <a href="#overview">Overview</a>
+            <a href="#assessment">Onboarding</a>
+            <a href="#history">Assessment history</a>
+            <a href="#reporting">Corporate reports</a>
+            <a href="#website">Website &amp; marketing</a>
+            <a href="#results">Results</a>
+          </nav>
+        </aside>
+
+        <article>
+          <section id="overview">
             <h2>Overview</h2>
-            <p>Allycare is Rootally AI’s app for assessing mobility and tracking progress. The first time someone opens it, they need to know how to get through the test. When they come back, they need to find an earlier result and make sense of what has changed.</p>
-          </section>
-          <section>
+            <p>Allycare is Rootally AI’s mobility assessment app. It uses a phone or tablet camera to track movement and give feedback. Our challenge was to guide people through their first test and help them see what changed between visits.</p>
             <h2>My role</h2>
-            <p>My work covered onboarding, navigation through the health assessment, and the history people could return to afterward. I also redesigned the corporate reports Rootally used to share results from multiple locations.</p>
-          </section>
-          <section id="outcomes">
+            <p>I helped employees take assessments at workplace wellness camps. That experience shaped how I redesigned onboarding, the assessment flow and progress history. I also worked on corporate reports, Rootally’s website, pitch decks and marketing campaigns.</p>
             <h2>Result</h2>
-            <p>The <strong>onboarding completion rate increased by 65%</strong> after the redesign. The new assessment history was part of a broader effort, alongside reporting and email campaigns, that contributed to a <strong>15% increase in engagement with progress tracking</strong>.</p>
+            <p><strong>Onboarding completion increased by 65%</strong> after the redesign. Engagement with progress tracking rose by <strong>15%</strong> across a wider effort that included assessment history, reporting and email campaigns.</p>
           </section>
-        </div>
-      </section>
 
-      <div class="wide-stage" aria-hidden="true"><div class="tablet-screen"></div></div>
-      <section id="assessment" class="field">
-        <h2>Onboarding</h2>
-        <p>At workplace wellness camps, I helped employees take health assessments. Working alongside people taking the test for the first time gave me a firsthand view of the steps I was designing. I reworked onboarding and refined navigation through the test so the path from setup to the assessment was clearer.</p>
-      </section>
-      <div class="phones" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <section id="assessment">
+            <h2>Onboarding</h2>
+            <h3>The first assessment started long before the first exercise.</h3>
+            <p>At a wellness camp, I could stand next to someone and help them get started. At home, Allycare had to do that job. People needed to set up their profile, position the camera and step far enough back for it to see them.</p>
+            <p>I reworked the path from setup into the test around two moments. <strong>Am I in the right position?</strong> The camera outline shows where to stand. <strong>What do I do next?</strong> A demonstration plays alongside the live view, so people can follow the movement as they go.</p>
+            <figure class="tour">
+              <video id="tour-video" controls playsinline preload="metadata" poster="media/tour.webp" width="1280" height="720"
+                aria-label="Silent Allycare walkthrough showing setup, camera positioning, guided exercises and the assessment report">
+                <source src="media/tour.mp4" type="video/mp4">
+              </video>
+              <div class="tour-chapters" role="group" aria-label="Play from a chapter">
+                <button type="button" data-time="0">Setup</button>
+                <button type="button" data-time="4.7">Camera check</button>
+                <button type="button" data-time="9">Exercise</button>
+                <button type="button" data-time="12.5">Results</button>
+              </div>
+              <figcaption>Watch the 21-second assessment or jump to a step.</figcaption>
+            </figure>
+          </section>
 
-      <section class="composition" aria-labelledby="history-title">
-        <div class="spread" aria-hidden="true"></div>
-        <div class="tile" aria-hidden="true"></div>
-        <div class="statement"><h2 id="history-title">Each assessment becomes part of a history people can return to.</h2></div>
-        <div class="tile" aria-hidden="true"></div><div class="tile" aria-hidden="true"></div>
-      </section>
+          <section id="history">
+            <h2>Assessment history</h2>
+            <h3>A score means more when you can revisit the last one.</h3>
+            <p>Imagine coming back a week after a wellness camp. You’ve taken the test again, but you can’t remember your last score. How do you know what changed?</p>
+            <p>I organized history around completed assessments. The assessment page shows the best score and how long it’s been since the last test. From there, <strong>View Reports</strong> takes people back to the details of an earlier session.</p>
+            <figure class="screens">
+              <div class="choices" role="group" aria-label="Explore the Allycare screens">
+                <button type="button" aria-pressed="true" aria-controls="last-test">Assessment</button>
+                <button type="button" aria-pressed="false" aria-controls="report-detail">Report details</button>
+              </div>
+              <div id="last-test" class="screen-detail">
+                <img src="media/assessment.jpg" width="750" height="1630" loading="lazy" alt="Health Risk Assessment with a best score of 85, the last assessment seven days ago and a View Reports button.">
+                <div>
+                  <h4>Before the next test</h4>
+                  <p>The last assessment and the option to start a new one sit on the same screen.</p>
+                </div>
+              </div>
+              <div id="report-detail" class="screen-detail" hidden>
+                <img src="media/report.jpg" width="1500" height="3248" loading="lazy" alt="A completed assessment with an overall health score, a front posture diagram and feedback on posture.">
+                <div>
+                  <h4>Inside a report</h4>
+                  <p>The posture diagram breaks down the score. Someone can see, for example, how their head lines up with their shoulders.</p>
+                </div>
+              </div>
+            </figure>
+          </section>
 
-      <section class="gallery" aria-label="Design decisions">
-        <section id="history">
-          <h2>Assessment history</h2>
-          <p>I organized history around completed assessments. When someone came back, they could find an earlier result and use it to understand changes in their mobility.</p>
-          <div class="screen" aria-hidden="true"></div>
-          <div class="screen" aria-hidden="true"></div>
-        </section>
-        <section id="reporting">
-          <h2>Corporate reports</h2>
-          <p>A corporate client may be reviewing assessments from several sites at once. I redesigned the reports those teams received and refined how Rootally generated them, so the team could present accurate results by site.</p>
-          <div class="screen" aria-hidden="true"></div>
-          <div class="screen" aria-hidden="true"></div>
-        </section>
-        <section id="website">
-          <h2>Website and marketing</h2>
-          <p>My work also covered the full Rootally AI website redesign, pitch decks for client conversations, and graphics and animation for marketing campaigns.</p>
-          <div class="screen" aria-hidden="true"></div>
-          <div class="screen" aria-hidden="true"></div>
-        </section>
-        <section id="reflection">
-          <h2>Reflection</h2>
-          <p>The onboarding result tells us more people finished setup. Next, I’d track how many complete their first assessment and how many return to view an earlier result. That would help pinpoint where people need more support after setup.</p>
-        </section>
-      </section>
-      <footer><p>More work</p><a href="../../#product">Product &amp; UI/UX Design <span aria-hidden="true">↗</span></a></footer>
+          <section id="reporting">
+            <h2>Corporate reports</h2>
+            <h3>One company could run camps at several locations.</h3>
+            <p>An employee wanted to compare today’s assessment with their last one. The team running the camps had a different question. Which results belonged to each location?</p>
+            <div class="routes">
+              <div>
+                <h4>Generating the report</h4>
+                <p>I refined how Rootally grouped assessments by location so the team could produce an accurate report for each site.</p>
+              </div>
+              <div>
+                <h4>Reading the report</h4>
+                <p>I redesigned the reports around the same location breakdown, so corporate teams could review each camp’s results separately.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="website">
+            <h2>Website &amp; marketing</h2>
+            <h3>Showing what the camera could measure.</h3>
+            <p>Before someone tried Allycare, “AI health assessment” left a lot to the imagination. For the email artwork, I paired familiar movements with the kind of feedback people could expect, from a posture score to a heart rate reading.</p>
+            <figure>
+              <div class="art">
+                <img src="media/fitness.jpg" width="400" height="429" loading="lazy" alt="A lunge paired with a fitness rating.">
+                <img src="media/posture.jpg" width="400" height="429" loading="lazy" alt="A side profile with a posture score.">
+                <img src="media/vitals.jpg" width="400" height="429" loading="lazy" alt="A runner with a heart rate reading.">
+              </div>
+              <figcaption>Allycare email artwork for fitness, posture and vital signs.</figcaption>
+            </figure>
+            <p>I also redesigned Rootally AI’s website, created pitch decks for conversations with employers and produced graphics and animated videos for campaigns.</p>
+          </section>
+
+          <section id="results">
+            <h2>Results</h2>
+            <h3>More people made it through setup.</h3>
+            <p>Rootally saw a <strong>65% increase in the onboarding completion rate</strong> after the redesign. That gave more people a chance to start their first assessment.</p>
+            <p><strong>Engagement with progress tracking rose by 15%.</strong> The new history gave people a place to revisit results, while reporting and email campaigns helped bring those results back to their attention.</p>
+            <h2>Reflection</h2>
+            <p>At a camp, I could see someone step back, follow the exercise and open their report. I’d measure that same sequence in the app next, then look at how many people open an earlier report after their second test.</p>
+          </section>
+        </article>
+      </div>
+      <footer><p>More work</p><a href="../velozity/">Velozity ↗</a></footer>
     </main>
   </body>
 </html>

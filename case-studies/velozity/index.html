@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Velozity — Product design by Thanigai</title>
+    <meta name="description" content="How Thanigai designed onboarding, feature access and workspace billing for teams working with AI agents at Velozity.">
+    <link rel="icon" href="../../assets/mark.svg">
+    <link rel="preload" href="../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="../../style.css?v=product-cards">
+    <link rel="stylesheet" href="../study.css">
+    <link rel="stylesheet" href="case.css?v=shared-study">
+    <script src="../study.js" defer></script>
+    <script src="case.js?v=shared-study" defer></script>
+  </head>
+  <body class="case-study velozity">
+    <main>
+      <header class="hero-cover">
+        <nav aria-label="Portfolio">
+          <a href="../../#product">← Work library</a>
+          <span>Product &amp; UI/UX Design</span>
+        </nav>
+        <h1>Velozity</h1>
+        <img src="media/workspace.png" width="974" height="602" fetchpriority="high"
+          alt="Velozity’s virtual office. A teammate’s cabin has a Drop In option for starting a conversation.">
+      </header>
+
+      <div class="story">
+        <aside aria-label="Case study contents">
+          <strong>Velozity</strong>
+          <dl>
+            <dt>Company</dt><dd>Growhut Technologies</dd>
+            <dt>Role</dt><dd>Product designer</dd>
+            <dt>Duration</dt><dd>About a year</dd>
+          </dl>
+          <nav aria-label="Jump to a chapter">
+            <a href="#overview">Overview</a>
+            <a href="#onboarding">Onboarding</a>
+            <a href="#billing">Pricing &amp; payments</a>
+            <a href="#emails">Email templates</a>
+            <a href="#research">Calls &amp; booking</a>
+            <a href="#website">Launch</a>
+            <a href="#results">Results</a>
+          </nav>
+        </aside>
+
+        <article>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>Velozity is a virtual office where teams can drop into calls, chat and work with AI agents. Our challenge was to help people find their way around a product that brought all three together.</p>
+            <h2>My role</h2>
+            <p>I started with interactive onboarding, then designed the pricing and payment flows, feature gates and email templates. I worked with engineering to bring those flows into the product. As we prepared for launch, I created launch videos and worked on the website and pitch decks, staying with the team through launch.</p>
+            <h2>Result</h2>
+            <p><strong>New teammates could try the core product before they finished onboarding.</strong> By the time they entered their workspace, they had already practised joining a conversation and giving an AI agent a task. Admins could also see who would get paid access and how much they’d pay today and at renewal.</p>
+          </section>
+
+          <section id="onboarding">
+            <h2>Onboarding</h2>
+            <h3>The first session was a chance to try the whole product.</h3>
+            <p>I designed a hands-on introduction around one everyday task. Imagine you’ve just joined a project and want to know where things stand.</p>
+            <p>In <strong>Workspace</strong>, you drop into a teammate’s cabin. In <strong>Chatspace</strong>, you ask an agent for a project update. In <strong>AI Space</strong>, you give it a follow-up task. I kept the layout and controls familiar across onboarding and the live workspace so people could repeat those steps on their own.</p>
+            <figure class="tour">
+              <video id="tour-video" controls playsinline preload="metadata" poster="media/tour.webp" width="1202" height="1080"
+                aria-label="Silent onboarding animation showing Workspace, Chatspace and AI Space">
+                <source src="media/tour.mp4" type="video/mp4">
+              </video>
+              <div class="tour-chapters" role="group" aria-label="Play from a chapter">
+                <button type="button" data-time="0">Workspace</button>
+                <button type="button" data-time="11">Chatspace</button>
+                <button type="button" data-time="35">AI Space</button>
+              </div>
+              <figcaption>Select a space to play that part of the opening sequence.</figcaption>
+            </figure>
+            <h3>Two ways into the same workspace.</h3>
+            <p>I walked through the requirements with the team from two starting points. A creator needed to set up a workspace. An invited teammate already had one waiting.</p>
+            <div class="routes">
+              <div>
+                <h4>Creating a workspace</h4>
+                <p>We suggested a workspace name and let people save invitations and calendar setup for later. For solo users, we explored opening AI Space first.</p>
+              </div>
+              <div>
+                <h4>Joining a team</h4>
+                <p>We offered the desktop app alongside a browser option. Both paths led to the workspace in the invitation.</p>
+              </div>
+            </div>
+            <p>Trying an agent was useful on day one. Choosing where it ran, picking a coding tool and writing instructions could wait. We let people skip configuration and meet Speed, Velozity’s agent, straight away. The app also needed to remember that choice on their next visit.</p>
+          </section>
+
+          <section id="billing">
+            <h2>Pricing &amp; payments</h2>
+            <h3>Adding one person could change two bills.</h3>
+            <p>A workspace subscription covered every billable member. AI tools could be assigned to individual teammates. I designed the feature gates around that distinction so an admin could see who needed access before buying more seats.</p>
+            <p>In one checkout review, recommended add-ons competed with the plan the admin had picked. We explored layouts that put the selected plan and seat count first. I also flagged something missing from the total. <strong>The screen didn’t say whether the price included 18% tax.</strong></p>
+            <figure class="billing-example">
+              <div class="receipt">
+                <h4>Adding AI seats</h4>
+                <p>Halfway through a 30-day billing cycle</p>
+                <div class="quantity">
+                  <label for="seats">New seats</label>
+                  <div class="stepper">
+                    <button id="remove-seat" type="button" aria-label="Remove a seat" disabled>−</button>
+                    <output id="seats">1</output>
+                    <button id="add-seat" type="button" aria-label="Add a seat">+</button>
+                  </div>
+                </div>
+                <dl aria-live="polite" aria-atomic="true">
+                  <dt>Due today <small>15 days left</small></dt><dd id="today">₹295</dd>
+                  <dt>Added at renewal <small>Full month</small></dt><dd id="renewal">₹590</dd>
+                </dl>
+                <p>Both amounts include 18% tax.</p>
+              </div>
+              <figcaption>Interactive example using a sample rate of ₹590 per seat per month. Change the seat count to compare the two charges.</figcaption>
+            </figure>
+            <h3>What if a teammate had already paid?</h3>
+            <p>I worked through edge cases across the entire payment flow with engineering. One was easy to miss. Someone could buy a personal plan, then get the same access through work. We mapped how to credit the unused time so they wouldn’t pay twice.</p>
+            <p>I also covered card verification, one-time UPI payments, failed charges, seat limits, mid-cycle changes, renewals and cancellations. For each case, I worked out what the admin should see, what they owed and when access should change.</p>
+          </section>
+
+          <section id="emails">
+            <h2>Email templates</h2>
+            <h3>Someone who left halfway through setup has already been welcomed.</h3>
+            <p>I split the emails by what the person had already done. During implementation review, I checked the templates with engineering, including how the layout handled longer messages.</p>
+            <figure class="letters">
+              <div class="choices" role="group" aria-label="Choose an email example">
+                <button type="button" aria-pressed="true" aria-controls="welcome">Welcome</button>
+                <button type="button" aria-pressed="false" aria-controls="invite">Invitation</button>
+                <button type="button" aria-pressed="false" aria-controls="resume">Resume setup</button>
+              </div>
+              <div class="letter" id="welcome">
+                <h4>Welcome to Velozity</h4>
+                <p>Take a look around your workspace and meet your first AI agent.</p>
+                <strong>Explore my workspace</strong>
+              </div>
+              <div class="letter" id="invite" hidden>
+                <h4>Your team invited you to Velozity</h4>
+                <p>Open the invitation to join your teammates in their shared workspace.</p>
+                <strong>Join my team</strong>
+              </div>
+              <div class="letter" id="resume" hidden>
+                <h4>Pick up where you left off</h4>
+                <p>You started setting up your workspace. Come back to finish the last steps.</p>
+                <strong>Finish setup</strong>
+              </div>
+              <figcaption>Reconstructed email examples showing how the next action changes.</figcaption>
+            </figure>
+          </section>
+
+          <section id="research">
+            <h2>Calls &amp; booking</h2>
+            <h3>The most useful test started with a locked phone.</h3>
+            <p>To understand what a teammate would see outside Velozity, I compared incoming calls in Teams and Slack with my iPhone unlocked, locked and running another app. I brought those examples to engineering to discuss native iOS call controls and what Android could support.</p>
+            <div class="pair">
+              <img src="media/call.png" width="720" height="720" loading="lazy" alt="Velozity group video call with three participants">
+              <img src="media/booking.png" width="720" height="720" loading="lazy" alt="Velozity calendar with a meeting preview and joining link">
+            </div>
+            <p>Booking had its own edge cases. I reviewed calendar sharing, recurring meetings and what someone would see when two calendars overlapped.</p>
+          </section>
+
+          <section id="website">
+            <h2>Launch</h2>
+            <h3>What should someone see before they sign up?</h3>
+            <p>I carried the hands-on approach into the launch videos, website and pitch decks. For the homepage, we tried a blurred reveal with the dashboard appearing in stages. It delayed the first clear view of the workspace, so we cut the effect.</p>
+            <figure>
+              <div class="art">
+                <img src="media/live-workspace.jpg" loading="lazy" alt="Live Workspace artwork with a room full of illuminated monitors">
+                <img src="media/company-brain.jpg" loading="lazy" alt="Company Brain artwork with a figure in warm backlight">
+                <img src="media/transcription.jpg" loading="lazy" alt="Transcription artwork with luminous trails of text">
+              </div>
+              <figcaption>Website artwork for Live Workspace, Company Brain and Transcription.</figcaption>
+            </figure>
+          </section>
+
+          <section id="results">
+            <h2>Results</h2>
+            <h3>From the launch video to the first task.</h3>
+            <p>By launch, the team could show how Velozity worked in a video or pitch, then let people try those same actions during onboarding. When a team was ready to expand, the payment flow showed admins the cost of adding a seat before they committed.</p>
+            <h2>Reflection</h2>
+            <p>The test I’d run next is simple. After onboarding, can someone find a teammate and give an agent a task without the guide? That’s how I’d know which parts of the product still need a better introduction.</p>
+          </section>
+        </article>
+      </div>
+      <footer><p>More work</p><a href="../rootally/">Rootally AI ↗</a></footer>
+    </main>
+  </body>
+</html>

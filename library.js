@@ -26,7 +26,15 @@ const library = [
         brief: "Help Allycare users complete health assessments and see how their mobility changes over time. Bring that same clarity to corporate reporting across locations.",
         href: "case-studies/rootally/",
       }),
-      slot([420, 346, 320], { title: "Velozity", brief: "" }),
+      slot([420, 346, 320], {
+        title: "Velozity",
+        image: "case-studies/velozity/media/thumbnail.webp",
+        alt: "The Velozity workspace with a drop-in call highlighted",
+        frameAspectRatio: "2262 / 1260",
+        imageSize: { width: 1178, height: 656 },
+        brief: "Help teammates find their way into an AI workspace. Show admins who gets access, what they’ll pay today and what changes at renewal.",
+        href: "case-studies/velozity/",
+      }),
     ],
   },
   {
