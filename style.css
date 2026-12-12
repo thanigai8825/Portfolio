@@ -587,13 +587,15 @@ button {
 .hero {
   margin-bottom: 22px;
   overflow: hidden;
+  height: calc(100vh - 40px);
   height: calc(100dvh - 40px);
-  background: var(--surface);
+  background: var(--white);
 }
 .hero video {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: 50% 50%;
 }
 
@@ -891,9 +893,6 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   .hero {
     height: auto;
     aspect-ratio: 16 / 9;
-  }
-  .hero video {
-    object-position: 50% 100%;
   }
 
   .category-head {

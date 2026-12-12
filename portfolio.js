@@ -1,6 +1,14 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+const showreel = $(".hero video");
+if (showreel) {
+  showreel.muted = true;
+  showreel.play().catch(() => {
+    showreel.controls = true;
+  });
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
