@@ -23,7 +23,7 @@ const library = [
         alt: "Allycare’s health assessment dashboard on a phone",
         frameAspectRatio: "2262 / 1260",
         imageSize: { width: 1508, height: 840 },
-        brief: "Help Allycare users complete health assessments and see how their mobility changes over time. Bring that same clarity to corporate reporting across locations.",
+        brief: "Rootally AI makes Allycare, an app that uses your phone’s camera to assess mobility and track progress over time.",
         href: "case-studies/rootally/",
       }),
       slot([420, 346, 320], {
@@ -32,7 +32,7 @@ const library = [
         alt: "The Velozity workspace with a drop-in call highlighted",
         frameAspectRatio: "2262 / 1260",
         imageSize: { width: 1178, height: 656 },
-        brief: "Help teammates find their way into an AI workspace. Show admins who gets access, what they’ll pay today and what changes at renewal.",
+        brief: "Velozity is a virtual office where teams chat, join calls and work with AI agents on shared tasks.",
         href: "case-studies/velozity/",
       }),
     ],
