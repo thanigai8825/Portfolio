@@ -158,11 +158,9 @@ services.forEach((service) => {
   serviceList.append(item);
 });
 
-// Collaborator names and roles supplied by the portfolio owner.
+// Rahul approved the testimonial; shortened at his request.
 const reviews = [
-  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D" },
-  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ" },
-  { name: "Rahul", role: "Product Designer, Velozity", initials: "R" },
+  { name: "Rahul", role: "Product Designer, Velozity", initials: "R", text: "Thanigai thinks beyond the visuals, considers edge cases, and makes complex flows easier for users to understand." },
 ];
 const reviewTrack = $(".review-track");
 const reviewDots = $(".review-dots");
@@ -178,7 +176,7 @@ reviews.forEach((review) => {
   const person = el("div");
   person.append(el("h3", "review-name", review.name), el("p", "review-role", review.role));
   byline.append(avatar, person);
-  slide.append(byline);
+  slide.append(el("blockquote", "review-text", "“" + review.text + "”"), byline);
   reviewTrack.append(slide);
   reviewDots.append(el("i"));
 });
