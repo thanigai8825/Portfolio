@@ -130,7 +130,7 @@ function setActiveFilter(id) {
       ? item.right - viewport.right
       : 0;
   if (offset) {
-    filterScroller.scrollBy({ left: offset, behavior: reduceMotion.matches ? "instant" : "smooth" });
+    filterScroller.scrollBy({ left: offset, behavior: reduceMotion.matches ? "auto" : "smooth" });
   }
 }
 
@@ -148,3 +148,160 @@ window.addEventListener("scroll", syncActiveFilter, { passive: true });
 window.addEventListener("resize", syncActiveFilter);
 syncActiveFilter();
 
+// Services panel: each service has a title and a one-line description.
+const services = [
+  { title: "Product & UI/UX Design", text: "Web and mobile experiences, from research to high-fidelity design." },
+  { title: "UX Writing & Content Design", text: "Onboarding, microcopy, user guidance and clear interface messaging." },
+  { title: "Design Systems", text: "Consistent components, typography and reusable patterns." },
+  { title: "Website Design & Development", text: "Responsive websites and Framer builds." },
+];
+const serviceList = $(".service-list");
+services.forEach((service) => {
+  const item = el("li", "service");
+  item.append(el("h3", null, service.title), el("p", null, service.text));
+  serviceList.append(item);
+});
+
+// Collaborator profiles only; no endorsement or quotation without approval.
+const reviews = [
+  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D" },
+  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ" },
+  { name: "Rahul", role: "Product Designer, Velozity", initials: "R" },
+];
+const reviewTrack = $(".review-track");
+const reviewDots = $(".review-dots");
+const reviewPrev = $(".review-prev");
+const reviewNext = $(".review-next");
+let reviewIndex = 0;
+let reviewTimer;
+reviews.forEach((review) => {
+  const slide = el("div", "review-slide");
+  const byline = el("div", "byline");
+  const avatar = review.avatar ? el("img", "review-avatar") : el("span", "review-avatar review-avatar-placeholder", review.initials);
+  if (review.avatar) {
+    avatar.src = review.avatar;
+    avatar.alt = "";
+  }
+  const person = el("div");
+  person.append(el("h3", "review-name", review.name), el("p", "review-role", review.role));
+  byline.append(avatar, person);
+  slide.append(byline);
+  reviewTrack.append(slide);
+  reviewDots.append(el("i"));
+});
+function showReview(index) {
+  reviewIndex = (index + reviews.length) % reviews.length;
+  reviewTrack.style.transform = `translateX(-${reviewIndex * 100}%)`;
+  $$(".review-slide", reviewTrack).forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== reviewIndex)));
+  $$("i", reviewDots).forEach((dot, i) => dot.classList.toggle("is-active", i === reviewIndex));
+}
+function updateReviewAutoplay() {
+  clearInterval(reviewTimer);
+  const menuButton = $(".menu-toggle");
+  const menuVisible = getComputedStyle(menuButton).display !== "none";
+  if (document.hidden || $("#tab-reviews").getAttribute("aria-selected") !== "true" || (menuVisible && menuButton.getAttribute("aria-expanded") !== "true")) return;
+  // Manual navigation keeps profiles readable and avoids unsolicited motion.
+}
+function moveReview(step) {
+  showReview(reviewIndex + step);
+  updateReviewAutoplay();
+}
+reviewPrev.addEventListener("click", () => moveReview(-1));
+reviewNext.addEventListener("click", () => moveReview(1));
+document.addEventListener("visibilitychange", updateReviewAutoplay);
+showReview(0);
+
+// Profile tabs
+const tabs = $$('[role="tab"]');
+const indicator = $(".tab-indicator");
+let indicatorReady = false;
+
+// Slides the white pill under the selected tab. `animate: false` snaps it into place.
+function moveIndicator(animate = true) {
+  const active = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+  if (!active || !active.offsetWidth) return;
+  if (!animate || !indicatorReady) {
+    indicator.style.transition = "none";
+  }
+  indicator.style.width = active.offsetWidth + "px";
+  indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  if (!indicatorReady) {
+    void indicator.offsetWidth; // apply the snap before the animation returns
+    indicator.style.transition = "";
+    indicatorReady = true;
+  } else if (!animate) {
+    void indicator.offsetWidth;
+    indicator.style.transition = "";
+  }
+}
+
+function selectTab(active, focus = false) {
+  tabs.forEach((tab) => {
+    const on = tab === active;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+  });
+  moveIndicator();
+  updateReviewAutoplay();
+  if (focus) active.focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    selectTab(tabs[(index + step + tabs.length) % tabs.length], true);
+  });
+});
+
+// Menu (tablet and phone): shows the profile tabs that sit in the rail on desktop.
+const menu = $(".menu-toggle");
+const details = $("#profile-details");
+const rail = $(".rail");
+let savedScrollY = 0;
+function setMenu(open) {
+  const wasOpen = menu.getAttribute("aria-expanded") === "true";
+  if (open === wasOpen) return;
+  menu.setAttribute("aria-expanded", String(open));
+  details.classList.toggle("is-open", open);
+  rail.classList.toggle("is-menu-open", open);
+  if (open) {
+    savedScrollY = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.width = "100%";
+    moveIndicator(false);
+  } else {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, savedScrollY);
+    syncActiveFilter();
+  }
+  updateReviewAutoplay();
+}
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+// "About Me" in the footer opens the About tab.
+$("[data-about]").addEventListener("click", (event) => {
+  event.preventDefault();
+  selectTab($("#tab-about"));
+  if (getComputedStyle(menu).display !== "none") setMenu(true);
+  $("#tab-about").focus({preventScroll:true});
+});
+
+// Keep the pill aligned when the layout or fonts change.
+window.addEventListener("resize", () => {
+  if (window.innerWidth >= 1100) setMenu(false);
+  moveIndicator(false);
+});
+document.fonts?.ready.then(() => moveIndicator(false));
+moveIndicator(false);
