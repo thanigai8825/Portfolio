@@ -9,9 +9,9 @@
     <title>Thanigai — Product Design & UX Writing</title>
     <link rel="icon" href="assets/mark.svg?v=neutral" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=ux-application-4" />
-    <script src="library.js?v=ux-application-4" defer></script>
-    <script src="portfolio.js?v=ux-application-4" defer></script>
+    <link rel="stylesheet" href="style.css?v=ux-application-5" />
+    <script src="library.js?v=ux-application-5" defer></script>
+    <script src="portfolio.js?v=ux-application-5" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +48,7 @@
               <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about">About</button>
               <button role="tab" id="tab-work" aria-selected="false" aria-controls="panel-work" tabindex="-1">Work</button>
               <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
-              <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Collaborators</button>
+              <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
             </div>
             <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
               <div class="panel-copy">
@@ -64,14 +64,19 @@
               <ul class="service-list"></ul>
             </section>
             <section class="panel panel-reviews" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
-              <p class="reference-note">People I have worked with across product and website projects.</p>
+              <p class="reference-note">Feedback from a teammate.</p>
               <div class="review-viewport" aria-live="polite"><div class="review-track"></div></div>
-              <div class="review-controls">
+              <div class="review-controls" hidden>
                 <div class="review-dots" aria-hidden="true"></div>
                 <div class="review-arrows">
                   <button type="button" class="review-prev" aria-label="Previous collaborator"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
                   <button type="button" class="review-next" aria-label="Next collaborator"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
                 </div>
+              </div>
+              <div class="other-collaborators">
+                <h3>Other collaborators</h3>
+                <div class="byline"><span class="review-avatar review-avatar-placeholder" aria-hidden="true">D</span><div><h3 class="review-name">Danish</h3><p class="review-role">Co-founder, Rootally AI</p></div></div>
+                <div class="byline"><span class="review-avatar review-avatar-placeholder" aria-hidden="true">AJ</span><div><h3 class="review-name">Amit Jindal</h3><p class="review-role">Founder, Rootally AI</p></div></div>
               </div>
             </section>
           </div>
