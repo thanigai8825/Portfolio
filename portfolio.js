@@ -178,11 +178,11 @@ services.forEach((service) => {
   serviceList.append(item);
 });
 
-// Rahul approved the testimonial; shortened at his request.
+// Testimonials shortened with approval, as confirmed by the portfolio owner.
 const reviews = [
   { name: "Rahul", role: "Product Designer, Velozity", initials: "R", text: "Thanigai thinks beyond the visuals, considers edge cases, and makes complex flows easier for users to understand." },
-  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D" },
-  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ" },
+  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D", text: "Thanigai turns complex business and healthcare information into compelling pitch decks and clear corporate reports." },
+  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ", text: "Thanigai brings ownership and creativity, translating business objectives into meaningful design solutions." },
 ];
 const reviewTrack = $(".review-track");
 const reviewDots = $(".review-dots");
