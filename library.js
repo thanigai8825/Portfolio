@@ -43,7 +43,8 @@ const library = [
     short: "Website",
     slots: [
       slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", label: "Healthcare / AI", wordmark: "Rootally AI" }),
-      slot([240, 240, 200], { title: "Peach AI", brief: "Framer website work for an AI product, with a focus on website performance.", href: "https://trypeach.ai/", label: "AI / Website", wordmark: "Peach" }),
+      slot([240, 240, 200], { title: "Guiding Elephant", brief: "A website for a business advisory and infrastructure brand, bringing its services and positioning into a clear online experience.", href: "https://guidingelephant1.framer.website/", label: "Business / Advisory", wordmark: "Guiding Elephant" }),
+      slot([240, 240, 200], { title: "Velozity", brief: "Website for a virtual office platform where teams collaborate through chat, calls and AI agents.", href: "https://velozity.ai/", label: "SaaS / AI", wordmark: "Velozity" }),
       slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", label: "SaaS / Framer", wordmark: "Zyflow" }),
     ],
   },
