@@ -1,16 +1,7 @@
-// Work library content.
-// Each category renders as one section of the work list, in this order.
-// A slot takes: title, brief, image (path in assets/), alt, and h: [desktop, tablet, phone]
-// card heights in pixels, taken from the Figma designs. Leave image empty for a grey placeholder.
-// imageOnly: true shows the frame without a title or brief.
-// frameAspectRatio sets the frame shape independently of the image dimensions.
-const PLACEHOLDER_BRIEF =
-  "lorem ipsum dolor sit amet consectetur adipiscing elit sint id rerum voluptate sint occaecat quod";
-
-function slot(h, extra = {}) {
-  return { title: "Project Name", brief: PLACEHOLDER_BRIEF, image: "", alt: "", h, ...extra };
+// Selected product and website projects.
+function slot(h, extra) {
+  return { h, ...extra };
 }
-
 const library = [
   {
     id: "product",
@@ -42,10 +33,10 @@ const library = [
     name: "Website Design &\nDevelopment",
     short: "Website",
     slots: [
-      slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", label: "Healthcare / AI", wordmark: "Rootally AI" }),
-      slot([240, 240, 200], { title: "Guiding Elephant", brief: "A website for a business advisory and infrastructure brand, bringing its services and positioning into a clear online experience.", href: "https://guidingelephant1.framer.website/", label: "Business / Advisory", wordmark: "Guiding Elephant" }),
-      slot([240, 240, 200], { title: "Velozity", brief: "Website for a virtual office platform where teams collaborate through chat, calls and AI agents.", href: "https://velozity.ai/", label: "SaaS / AI", wordmark: "Velozity" }),
-      slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", label: "SaaS / Framer", wordmark: "Zyflow" }),
+      slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", image: "assets/website-rootally.webp", alt: "Rootally AI website homepage preview", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Guiding Elephant", brief: "A website for a business advisory and infrastructure brand, bringing its services and positioning into a clear online experience.", href: "https://guidingelephant1.framer.website/", image: "assets/website-guiding-elephant.webp", alt: "Guiding Elephant website homepage preview", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Velozity", brief: "Website for a virtual office platform where teams collaborate through chat, calls and AI agents.", href: "https://velozity.ai/", image: "assets/website-velozity.webp", alt: "Velozity website homepage preview", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", image: "assets/website-zyflow.webp", alt: "Zyflow website homepage preview", frameAspectRatio: "16 / 10" }),
     ],
   },
 ];
