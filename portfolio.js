@@ -30,6 +30,26 @@ function frame(item) {
   } else {
     setHeights(box, item.h);
   }
+  if (item.websitePreview) {
+    box.classList.add("website-browser");
+    const top = el("div", "website-browser-top");
+    const dots = el("span", "website-browser-dots", "● ● ●");
+    dots.setAttribute("aria-hidden", "true");
+    top.append(dots, el("span", "website-domain", item.domain));
+    const page = el("div", "website-browser-page");
+    const copy = el("div", "website-browser-copy");
+    copy.append(el("span", "website-browser-kicker", "Website project"), el("strong", "website-browser-name", item.title), el("span", "website-browser-desc", item.previewLabel), el("span", "website-browser-link", "Visit website ↗"));
+    page.append(copy);
+    if (item.artwork) {
+      const art = el("img", "website-browser-art");
+      art.src = item.artwork;
+      art.alt = item.title + " product project artwork";
+      art.loading = "lazy";
+      page.append(art);
+      page.classList.add("has-art");
+    }
+    box.append(top, page);
+  }
   if (item.image) {
     const img = el("img");
     img.src = item.image;
