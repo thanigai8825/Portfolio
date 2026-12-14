@@ -161,6 +161,8 @@ services.forEach((service) => {
 // Rahul approved the testimonial; shortened at his request.
 const reviews = [
   { name: "Rahul", role: "Product Designer, Velozity", initials: "R", text: "Thanigai thinks beyond the visuals, considers edge cases, and makes complex flows easier for users to understand." },
+  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D" },
+  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ" },
 ];
 const reviewTrack = $(".review-track");
 const reviewDots = $(".review-dots");
@@ -176,7 +178,9 @@ reviews.forEach((review) => {
   const person = el("div");
   person.append(el("h3", "review-name", review.name), el("p", "review-role", review.role));
   byline.append(avatar, person);
-  slide.append(el("blockquote", "review-text", "“" + review.text + "”"), byline);
+  if (review.text) slide.append(el("blockquote", "review-text", "“" + review.text + "”"));
+  else slide.append(el("p", "review-text", "Professional collaborator"));
+  slide.append(byline);
   reviewTrack.append(slide);
   reviewDots.append(el("i"));
 });
