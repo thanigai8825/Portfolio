@@ -1096,3 +1096,10 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
 .category-website .frame img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
 .category-website a.card .frame img { transition:transform .3s ease; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) { .category-website a.card:hover .frame img { transform:scale(1.025); } }
+
+/* Single approved testimonial; other collaborators are listed separately. */
+.review-controls[hidden] { display:none !important; }
+.review-slide .review-text { margin-bottom:20px; }
+.other-collaborators { border-top:1px solid var(--rule); margin-top:24px; padding-top:20px; display:grid; gap:16px; }
+.other-collaborators > h3 { font-size:13px; font-weight:600; color:var(--muted); }
+.other-collaborators .byline { margin:0; }
