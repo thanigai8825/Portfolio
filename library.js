@@ -41,28 +41,10 @@ const library = [
     id: "website",
     name: "Website Design &\nDevelopment",
     short: "Website",
-    slots: [slot([240, 380, 320]), slot([269, 400, 320]), slot([346, 327, 320]), slot([240, 400, 320])],
-  },
-  {
-    id: "branding",
-    name: "Branding &\nVisual Design",
-    short: "Branding",
-    feature: {
-      image: "assets/work-branding-feature.webp",
-      alt: "Booking app screen on a phone resting on a dark metal stand",
-      h: [766, 394, 394],
-    },
     slots: [
-      slot([270, 291, 300], { imageOnly: true }),
-      slot([240, 360, 320]),
-      slot([284, 284, 300]),
-      slot([346, 346, 360]),
+      slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", label: "Healthcare / AI", wordmark: "Rootally AI" }),
+      slot([240, 240, 200], { title: "Peach AI", brief: "Framer website work for an AI product, with a focus on website performance.", href: "https://trypeach.ai/", label: "AI / Website", wordmark: "Peach" }),
+      slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", label: "SaaS / Framer", wordmark: "Zyflow" }),
     ],
-  },
-  {
-    id: "motion",
-    name: "Motion &\nCreative Design",
-    short: "Motion",
-    slots: [slot([346, 200, 360]), slot([346, 200, 360]), slot([346, 200, 360])],
   },
 ];
