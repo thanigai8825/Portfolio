@@ -33,10 +33,10 @@ const library = [
     name: "Website Design &\nDevelopment",
     short: "Website",
     slots: [
-      slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", image: "assets/website-rootally.webp", alt: "Rootally AI website project thumbnail", frameAspectRatio: "16 / 10" }),
-      slot([240, 240, 200], { title: "Guiding Elephant", brief: "A website for a business advisory and infrastructure brand, bringing its services and positioning into a clear online experience.", href: "https://guidingelephant1.framer.website/", image: "assets/website-guiding-elephant.webp", alt: "Guiding Elephant website project thumbnail", frameAspectRatio: "16 / 10" }),
-      slot([240, 240, 200], { title: "Velozity", brief: "Website for a virtual office platform where teams collaborate through chat, calls and AI agents.", href: "https://velozity.ai/", image: "assets/website-velozity.webp", alt: "Velozity website project thumbnail", frameAspectRatio: "16 / 10" }),
-      slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", image: "assets/website-zyflow.webp", alt: "Zyflow website project thumbnail", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Rootally AI", brief: "End-to-end website design and Framer development for an AI-powered health and wellness platform.", href: "https://rootally.com/", websitePreview: true, domain: "rootally.com", previewLabel: "AI-powered health & wellness", artwork: "assets/rootally-thumbnail.png", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Guiding Elephant", brief: "A website for a business advisory and infrastructure brand, bringing its services and positioning into a clear online experience.", href: "https://guidingelephant1.framer.website/", websitePreview: true, domain: "guidingelephant1.framer.website", previewLabel: "Business advisory & infrastructure", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Velozity", brief: "Website for a virtual office platform where teams collaborate through chat, calls and AI agents.", href: "https://velozity.ai/", websitePreview: true, domain: "velozity.ai", previewLabel: "Virtual office for teams", artwork: "case-studies/velozity/media/thumbnail.webp", frameAspectRatio: "16 / 10" }),
+      slot([240, 240, 200], { title: "Zyflow", brief: "A SaaS website and dashboard design project built in Framer.", href: "https://zyflow.framer.website/", websitePreview: true, domain: "zyflow.framer.website", previewLabel: "SaaS website & dashboard", frameAspectRatio: "16 / 10" }),
     ],
   },
 ];
