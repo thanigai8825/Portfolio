@@ -1078,11 +1078,15 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   }
 }
 
-/* Application edition: focused navigation and text-led website project cards. */
+/* Recruitment edition: preserve the original responsive rail and profile tabs. */
 .category-website .grid { --cols: 2; }
 .category-website .card-brief { max-width: 100%; }
-.website-preview { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 24px; background: #f1f1ef; color: #232323; }
-.website-label, .website-action { font-size: 12px; letter-spacing: .01em; }
-.website-wordmark { font-size: clamp(24px, 3vw, 42px); font-weight: 600; letter-spacing: -.045em; }
-@media(max-width:1099px) { .rail:not(.is-menu-open) .intro { display:block; padding-top:16px; } .rail:not(.is-menu-open) .contact-row { display:flex; padding:16px 20px; } }
-@media(max-width:599px) { .category-website .grid { --cols: 1; } }
+.website-preview { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:clamp(16px, 2vw, 24px); background:#f1f1ef; color:#232323; min-height:148px; }
+.website-label,.website-action { font-size:12px; letter-spacing:.01em; }
+.website-wordmark { font-size:clamp(24px, 3vw, 42px); font-weight:600; letter-spacing:-.045em; overflow-wrap:anywhere; }
+.reference-note { font-size:14px; line-height:1.6; color:var(--muted); margin-bottom:20px; }
+.review-avatar-placeholder { background:#efefed; color:#242424; font-size:14px; font-weight:600; }
+.review-slide { min-width:0; }
+.review-slide .byline { margin-top:0; }
+@media(max-width:599px) { .category-website .grid { --cols:1; } .site-footer a { overflow-wrap:anywhere; } .profile-top { gap:8px; } .menu-toggle { padding:9px 12px; } }
+@media(prefers-reduced-motion:reduce) { .review-track,.tab-indicator { transition:none !important; } }
