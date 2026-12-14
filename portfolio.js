@@ -30,10 +30,6 @@ function frame(item) {
   } else {
     setHeights(box, item.h);
   }
-  if (item.wordmark) {
-    box.classList.add('website-preview');
-    box.append(el('span', 'website-label', item.label), el('strong', 'website-wordmark', item.wordmark), el('span', 'website-action', 'Visit website ↗'));
-  }
   if (item.image) {
     const img = el("img");
     img.src = item.image;
@@ -162,10 +158,10 @@ services.forEach((service) => {
   serviceList.append(item);
 });
 
-// Previously published testimonials from the older portfolio; Rahul has no verified quote.
+// Collaborator names and roles supplied by the portfolio owner.
 const reviews = [
-  { name: "Danish Ali", role: "Co-founder, Rootally AI", initials: "DA", text: "His blend of design and strategy truly fuels business growth." },
-  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ", text: "Thanigai’s designs boosted our conversions and made our pitch deck irresistible to clients." },
+  { name: "Danish", role: "Co-founder, Rootally AI", initials: "D" },
+  { name: "Amit Jindal", role: "Founder, Rootally AI", initials: "AJ" },
   { name: "Rahul", role: "Product Designer, Velozity", initials: "R" },
 ];
 const reviewTrack = $(".review-track");
@@ -177,16 +173,11 @@ let reviewTimer;
 reviews.forEach((review) => {
   const slide = el("div", "review-slide");
   const byline = el("div", "byline");
-  const avatar = review.avatar ? el("img", "review-avatar") : el("span", "review-avatar review-avatar-placeholder", review.initials);
-  if (review.avatar) {
-    avatar.src = review.avatar;
-    avatar.alt = "";
-  }
+  const avatar = el("span", "review-avatar review-avatar-placeholder", review.initials);
+  avatar.setAttribute("aria-hidden", "true");
   const person = el("div");
   person.append(el("h3", "review-name", review.name), el("p", "review-role", review.role));
   byline.append(avatar, person);
-  if (review.text) slide.append(el("blockquote", "review-text", "“" + review.text + "”"));
-  else slide.append(el("p", "reference-note", "Collaborator profile · testimonial not yet published."));
   slide.append(byline);
   reviewTrack.append(slide);
   reviewDots.append(el("i"));
