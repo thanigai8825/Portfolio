@@ -9,9 +9,9 @@
     <title>Thanigai — Product Design & UX Writing</title>
     <link rel="icon" href="assets/mark.svg?v=neutral" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=ux-application" />
-    <script src="library.js?v=ux-application" defer></script>
-    <script src="portfolio.js?v=ux-application" defer></script>
+    <link rel="stylesheet" href="style.css?v=ux-application-2" />
+    <script src="library.js?v=ux-application-2" defer></script>
+    <script src="portfolio.js?v=ux-application-2" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,10 @@
                 <span class="avatar"><img src="assets/profile-avatar.webp" width="240" height="240" alt="Portrait of Thanigai" /></span>
                 <p class="name">Thanigai</p>
               </div>
-              
+              <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="profile-details">
+                Menu
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.75 7.5h12.5M3.75 12.5h12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+              </button>
             </div>
             <p class="intro">Product designer based in Bengaluru, with 2+ years of UI/UX design experience including UX writing and content design.</p>
           </header>
@@ -39,7 +42,40 @@
               
             </div>
           </div>
+          <div class="details" id="profile-details">
+            <div class="tabs" role="tablist" aria-label="Profile details">
+              <span class="tab-indicator" aria-hidden="true"></span>
+              <button role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about">About</button>
+              <button role="tab" id="tab-work" aria-selected="false" aria-controls="panel-work" tabindex="-1">Work</button>
+              <button role="tab" id="tab-services" aria-selected="false" aria-controls="panel-services" tabindex="-1">Services</button>
+              <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
+            </div>
+            <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
+              <div class="panel-copy">
+                <p>I design products and websites with a focus on making complex ideas easier to understand.</p><p>My work spans user flows, onboarding, interface copy, design systems and responsive websites. I care about how a product reads as much as how it looks.</p>
+              </div>
+              <a class="story-link" href="https://www.linkedin.com/in/thanigaivel8825/" target="_blank" rel="noopener">Know my story...</a>
+            </section>
+            <section class="panel" role="tabpanel" id="panel-work" aria-labelledby="tab-work" tabindex="0" hidden>
+              <div class="row"><div><h3>Product design</h3><p>Velozity</p></div><span>2025 – 2026</span></div>
+              <div class="row"><div><h3>UI/UX design</h3><p>Rootally AI</p></div><span>Prior role</span></div>
+            </section>
+            <section class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" tabindex="0" hidden>
+              <ul class="service-list"></ul>
+            </section>
+            <section class="panel panel-reviews" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+              <p class="reference-note">People I have worked with. Testimonials have not yet been published.</p>
+              <div class="review-viewport" aria-live="polite"><div class="review-track"></div></div>
+              <div class="review-controls">
+                <div class="review-dots" aria-hidden="true"></div>
+                <div class="review-arrows">
+                  <button type="button" class="review-prev" aria-label="Previous collaborator"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                  <button type="button" class="review-next" aria-label="Next collaborator"><img src="assets/review-arrow.svg" width="14" height="12" alt="" /></button>
+                </div>
+              </div>
+            </section>
           </div>
+        </div>
       </aside>
 
       <main id="main" class="main">
@@ -76,7 +112,7 @@
               <ul>
                 <li><a href="#top">Home</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#profile-details" data-about>About Me</a></li>
               </ul>
             </nav>
             <nav class="footer-col footer-links" aria-label="Social links">
