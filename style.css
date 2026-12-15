@@ -20,6 +20,11 @@
   --type: "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* Design width of the content column, used to scale frame heights. */
   --design-width: 1528;
+  --study-label: clamp(15px, 1.112vw, 20px);
+  --study-body: clamp(17px, 1.251vw, 22.5px);
+  --study-heading: clamp(28px, 3.05vw, 48px);
+  --study-heading-leading: 1.32;
+  --study-display: min(18.6vw, 26svh);
 }
 
 *,
@@ -61,6 +66,9 @@ ul,
 figure,
 blockquote {
   margin: 0;
+}
+p {
+  letter-spacing: .02em;
 }
 ul {
   padding: 0;
@@ -162,6 +170,7 @@ button {
   font-size: 32px;
   font-weight: 700;
   line-height: normal;
+  letter-spacing: normal;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -322,7 +331,8 @@ button {
   line-height: 1.5;
   color: var(--muted);
 }
-.panel[hidden] {
+.panel[hidden],
+.panel [hidden] {
   display: none;
 }
 .panel-copy {
@@ -353,9 +363,17 @@ button {
   font-weight: 700;
   color: var(--ink);
 }
-.panel .row span {
-  white-space: nowrap;
+#panel-work h3,
+#panel-services h3 {
+  font-size: 16px;
+  letter-spacing: normal;
 }
+#panel-work { gap: 0; }
+#panel-work .row:first-child { padding-top: 0; }
+#panel-work .row > span { flex: none; font-variant-numeric: tabular-nums; }
+#panel-work a { text-underline-offset: 3px; }
+#panel-work h3 a { text-decoration: none; }
+#panel-work a:hover { color: var(--ink); text-decoration: underline; }
 .service-list {
   display: flex;
   flex-direction: column;
@@ -390,11 +408,6 @@ button {
 }
 .service:last-child {
   border-bottom: 0;
-}
-.service h3 {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
 }
 .service p {
   font-size: 14px;
@@ -432,6 +445,7 @@ button {
 .review-text {
   font-size: 18px;
   font-weight: 700;
+  letter-spacing: normal;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -622,13 +636,14 @@ button {
 }
 .category-head {
   padding-top: 10px;
+  padding-bottom: 42px;
   min-height: 96px;
 }
 .category-title {
   white-space: pre-line;
-  font-size: 32px;
+  font-size: 48px;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.32;
   color: var(--ink);
 }
 
@@ -641,6 +656,19 @@ button {
 .category-product .grid {
   --cols: 2;
 }
+.category-website .grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + 20px) / var(--cols, 4) - 20px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.category-website .card { scroll-snap-align: start; }
+.category-website .card:focus-visible { outline-offset: -2px; }
+.category-website .frame img { object-position: center top; }
 .category-motion .grid {
   --cols: 3;
 }
@@ -692,7 +720,7 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   color: var(--muted);
 }
 .category-product a.card .card-brief {
-  font-size: 14px;
+  font-size: 16px;
 }
 .category-website .card-brief,
 .category-branding .card-brief,
@@ -897,9 +925,11 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
 
   .category-head {
     min-height: 0;
+    padding-bottom: 32px;
   }
   .category-title {
-    line-height: 1.4;
+    font-size: 48px;
+    line-height: 1.32;
   }
   .category .grid {
     --cols: 2;
@@ -973,7 +1003,6 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
   .tabs [role="tab"],
   .panel,
   .panel h3,
-  .service h3,
   .service p {
     font-size: 13px;
   }
@@ -1021,6 +1050,7 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
 
   .category-head {
     min-height: 0;
+    padding-bottom: 32px;
   }
   .category:first-child {
     padding-top: 6px;
@@ -1032,8 +1062,8 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
     padding-top: 12px;
   }
   .category-title {
-    font-size: 28px;
-    line-height: 1.2;
+    font-size: 48px;
+    line-height: 1.32;
   }
   .card-title,
   .card-brief {

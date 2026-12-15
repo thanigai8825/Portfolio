@@ -4,11 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Velozity — Product design by Thanigai</title>
-    <meta name="description" content="How Thanigai designed onboarding, feature access and workspace billing for teams working with AI agents at Velozity.">
+    <meta name="description" content="How Thanigai designed hands-on onboarding and workspace payments for a virtual office shared by people and AI agents.">
+    <link rel="canonical" href="https://thanigaifolio.pages.dev/case-studies/velozity/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://thanigaifolio.pages.dev/case-studies/velozity/">
+    <meta property="og:title" content="Velozity — Product design by Thanigai">
+    <meta property="og:description" content="How Thanigai designed hands-on onboarding and workspace payments for a virtual office shared by people and AI agents.">
+    <meta property="og:image" content="https://thanigaifolio.pages.dev/case-studies/velozity/media/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Velozity’s virtual office with a teammate’s cabin selected.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Velozity — Product design by Thanigai">
+    <meta name="twitter:description" content="How Thanigai designed hands-on onboarding and workspace payments for a virtual office shared by people and AI agents.">
+    <meta name="twitter:image" content="https://thanigaifolio.pages.dev/case-studies/velozity/media/share.jpg">
+    <meta name="twitter:image:alt" content="Velozity’s virtual office with a teammate’s cabin selected.">
     <link rel="icon" href="../../assets/mark.svg">
     <link rel="preload" href="../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="../../style.css?v=product-cards">
-    <link rel="stylesheet" href="../study.css">
+    <link rel="stylesheet" href="../study.css?v=case-summary">
     <link rel="stylesheet" href="case.css?v=shared-study">
     <script src="../study.js" defer></script>
     <script src="case.js?v=shared-study" defer></script>
@@ -28,10 +42,10 @@
       <div class="story">
         <aside aria-label="Case study contents">
           <strong>Velozity</strong>
-          <dl>
-            <dt>Company</dt><dd>Growhut Technologies</dd>
-            <dt>Role</dt><dd>Product designer</dd>
-            <dt>Duration</dt><dd>About a year</dd>
+          <dl class="project-details">
+            <dt>Product</dt><dd>Velozity</dd>
+            <dt>Role</dt><dd>UX designer</dd>
+            <dt>Industry</dt><dd>AI agentic SaaS</dd>
           </dl>
           <nav aria-label="Jump to a chapter">
             <a href="#overview">Overview</a>
@@ -47,11 +61,12 @@
         <article>
           <section id="overview">
             <h2>Overview</h2>
-            <p>Velozity is a virtual office where teams can drop into calls, chat and work with AI agents. Our challenge was to help people find their way around a product that brought all three together.</p>
-            <h2>My role</h2>
-            <p>I started with interactive onboarding, then designed the pricing and payment flows, feature gates and email templates. I worked with engineering to bring those flows into the product. As we prepared for launch, I created launch videos and worked on the website and pitch decks, staying with the team through launch.</p>
-            <h2>Result</h2>
-            <p><strong>New teammates could try the core product before they finished onboarding.</strong> By the time they entered their workspace, they had already practised joining a conversation and giving an AI agent a task. Admins could also see who would get paid access and how much they’d pay today and at renewal.</p>
+            <dl class="summary">
+              <dt>Problem</dt><dd>New teammates needed to find their way around a virtual office shared with AI agents. Admins needed to know what each seat cost.</dd>
+              <dt>My role</dt><dd>As product designer, I owned the payment flow and designed onboarding, pricing, feature gates and email templates.</dd>
+              <dt>Team and duration</dt><dd>About a year with Growhut Technologies, working with engineering through launch.</dd>
+              <dt>Impact</dt><dd>New users could give an agent a task during setup. We shipped a checkout that showed the cost of adding seats today and at renewal.</dd>
+            </dl>
           </section>
 
           <section id="onboarding">
@@ -72,25 +87,25 @@
               <figcaption>Select a space to play that part of the opening sequence.</figcaption>
             </figure>
             <h3>Two ways into the same workspace.</h3>
-            <p>I walked through the requirements with the team from two starting points. A creator needed to set up a workspace. An invited teammate already had one waiting.</p>
+            <p>I split the entry flow by who had created the workspace. Someone following an invitation already had a destination, so asking them to set up an office would send them back to the beginning.</p>
             <div class="routes">
               <div>
                 <h4>Creating a workspace</h4>
-                <p>We suggested a workspace name and let people save invitations and calendar setup for later. For solo users, we explored opening AI Space first.</p>
+                <p>I made invitations and calendar setup optional and suggested a workspace name. Opening AI Space first for solo users was a separate idea I considered.</p>
               </div>
               <div>
                 <h4>Joining a team</h4>
-                <p>We offered the desktop app alongside a browser option. Both paths led to the workspace in the invitation.</p>
+                <p>I kept both the browser and desktop options. Each took the new teammate to the workspace in their invitation.</p>
               </div>
             </div>
-            <p>Trying an agent was useful on day one. Choosing where it ran, picking a coding tool and writing instructions could wait. We let people skip configuration and meet Speed, Velozity’s agent, straight away. The app also needed to remember that choice on their next visit.</p>
+            <p>I put the first conversation with Speed, Velozity’s built-in agent, ahead of advanced configuration. People could try a task before deciding where the agent should run or which coding tool to connect.</p>
           </section>
 
           <section id="billing">
             <h2>Pricing &amp; payments</h2>
             <h3>Adding one person could change two bills.</h3>
             <p>A workspace subscription covered every billable member. AI tools could be assigned to individual teammates. I designed the feature gates around that distinction so an admin could see who needed access before buying more seats.</p>
-            <p>In one checkout review, recommended add-ons competed with the plan the admin had picked. We explored layouts that put the selected plan and seat count first. I also flagged something missing from the total. <strong>The screen didn’t say whether the price included 18% tax.</strong></p>
+            <p>In checkout review, recommended add-ons competed with the plan the admin had picked. I proposed showing the selected plan and seat count first. I also flagged a gap in the total. <strong>The screen didn’t say whether the price included 18% tax.</strong></p>
             <figure class="billing-example">
               <div class="receipt">
                 <h4>Adding AI seats</h4>
@@ -112,7 +127,7 @@
               <figcaption>Interactive example using a sample rate of ₹590 per seat per month. Change the seat count to compare the two charges.</figcaption>
             </figure>
             <h3>What if a teammate had already paid?</h3>
-            <p>I worked through edge cases across the entire payment flow with engineering. One was easy to miss. Someone could buy a personal plan, then get the same access through work. We mapped how to credit the unused time so they wouldn’t pay twice.</p>
+            <p>I designed the payment flow and worked with engineering through implementation. One case was easy to miss. Someone could buy a personal plan, then get the same access through work. I mapped how a credit for unused time could prevent a double charge.</p>
             <p>I also covered card verification, one-time UPI payments, failed charges, seat limits, mid-cycle changes, renewals and cancellations. For each case, I worked out what the admin should see, what they owed and when access should change.</p>
           </section>
 
@@ -159,7 +174,7 @@
           <section id="website">
             <h2>Launch</h2>
             <h3>What should someone see before they sign up?</h3>
-            <p>I carried the hands-on approach into the launch videos, website and pitch decks. For the homepage, we tried a blurred reveal with the dashboard appearing in stages. It delayed the first clear view of the workspace, so we cut the effect.</p>
+            <p>I created the launch videos and worked on the website and pitch decks. In an early homepage version, the dashboard came into focus in stages. That delayed the first clear view of the workspace, so the team removed the effect before launch.</p>
             <figure>
               <div class="art">
                 <img src="media/live-workspace.jpg" loading="lazy" alt="Live Workspace artwork with a room full of illuminated monitors">
@@ -175,11 +190,20 @@
             <h3>From the launch video to the first task.</h3>
             <p>By launch, the team could show how Velozity worked in a video or pitch, then let people try those same actions during onboarding. When a team was ready to expand, the payment flow showed admins the cost of adding a seat before they committed.</p>
             <h2>Reflection</h2>
-            <p>The test I’d run next is simple. After onboarding, can someone find a teammate and give an agent a task without the guide? That’s how I’d know which parts of the product still need a better introduction.</p>
+            <p>I’d redesign the handoff from the guided tour to the live workspace. I’d leave the first task open with a prompt to try it on a real project, then check whether a new teammate can find a colleague and give an agent a follow-up task without reopening the guide.</p>
           </section>
         </article>
       </div>
-      <footer><p>More work</p><a href="../rootally/">Rootally AI ↗</a></footer>
+      <footer>
+        <div class="contact-block">
+          <h2>Have a role or project in mind?</h2>
+          <div class="contact-actions">
+            <a class="book-call" href="https://calendly.com/thanigaivel8825/design-meet" target="_blank" rel="noopener">Book a call ↗</a>
+            <a href="mailto:thanigaivel8825@gmail.com">thanigaivel8825@gmail.com</a>
+          </div>
+        </div>
+        <div class="next-study"><p>More work</p><a href="../rootally/">Rootally AI ↗</a></div>
+      </footer>
     </main>
   </body>
 </html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Website design &amp; development — Thanigai</title>
+    <meta name="description" content="Explore websites designed by Thanigai.">
+    <link rel="icon" href="../assets/mark.svg">
+    <link rel="preload" href="../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="../style.css?v=website-gallery">
+    <link rel="stylesheet" href="viewer.css?v=study-type">
+    <script src="projects.js?v=design-process" defer></script>
+    <script src="viewer.js?v=design-process" defer></script>
+  </head>
+  <body class="website-project">
+    <main>
+      <nav class="return-nav" aria-label="Portfolio">
+        <a href="../#website">← Work library</a>
+        <span>Website design &amp; development</span>
+      </nav>
+      <header class="project-intro">
+        <h1 id="project-name"></h1>
+        <div><p id="project-role"></p><p id="project-brief"></p></div>
+      </header>
+      <article class="website-story" aria-label="Project case study">
+        <nav class="story-index" aria-label="Project chapters">
+          <img class="project-cover" id="project-cover" alt="" width="1351" height="820">
+          <a href="#brief">Brief</a>
+          <a href="#decisions">Design decisions</a>
+          <a href="#outcome">Outcome</a>
+          <a href="#preview">Explore website ↓</a>
+        </nav>
+        <div class="story-copy">
+          <section id="brief">
+            <h2>The brief</h2>
+            <p id="challenge-copy"></p>
+          </section>
+          <section id="decisions">
+            <h2>Design decisions</h2>
+            <div id="decision-copy"></div>
+          </section>
+          <section id="outcome">
+            <h2>Outcome</h2>
+            <p id="outcome-copy"></p>
+          </section>
+        </div>
+      </article>
+      <section id="preview" aria-labelledby="preview-title" class="site-preview">
+        <div class="preview-bar">
+          <div class="preview-type"><h2 id="preview-title">Live website</h2><span id="site-domain"></span></div>
+          <a id="open-site" target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="skip-preview" href="#next-project">Skip website preview</a>
+        <div id="viewport"></div>
+      </section>
+      <p class="preview-note" id="capture-note" hidden>Scroll through the case study index here, or open Growhut to explore individual projects.</p>
+      <footer class="project-footer"><span>Next website</span><a id="next-project"></a></footer>
+      <noscript><p>Please enable JavaScript to explore the website previews.</p></noscript>
+    </main>
+  </body>
+</html>

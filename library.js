@@ -41,7 +41,12 @@ const library = [
     id: "website",
     name: "Website Design &\nDevelopment",
     short: "Website",
-    slots: [slot([240, 380, 320]), slot([269, 400, 320]), slot([346, 327, 320]), slot([240, 400, 320])],
+    slots: websiteProjects.map(project => slot(project.cardHeights, {
+      title: project.title,
+      brief: project.brief,
+      image: `websites/media/${project.slug}.webp`,
+      href: `websites/?project=${project.slug}`,
+    })),
   },
   {
     id: "branding",

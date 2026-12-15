@@ -72,6 +72,11 @@ library.forEach((group) => {
     section.append(feature);
   }
   const grid = el("div", "grid");
+  if (group.id === "website") {
+    grid.tabIndex = 0;
+    grid.setAttribute("role", "region");
+    grid.setAttribute("aria-label", "Website projects, scroll horizontally for more");
+  }
   group.slots.forEach((item) => grid.append(card(item)));
   section.append(grid);
   projects.append(section);
@@ -141,6 +146,17 @@ window.addEventListener("scroll", syncActiveFilter, { passive: true });
 window.addEventListener("resize", syncActiveFilter);
 syncActiveFilter();
 
+// Account for both sticky headers when arriving from a website project.
+window.addEventListener("load", () => {
+  if (location.hash !== "#website") return;
+  requestAnimationFrame(() => {
+    const section = document.getElementById("website");
+    const offset = section.getBoundingClientRect().top - barTop() - bar.offsetHeight + 1;
+    window.scrollBy({ top: offset, behavior: "instant" });
+    syncActiveFilter();
+  });
+});
+
 // Services panel: each service has a title and a one-line description.
 const services = [
   { title: "Product & UI/UX Design", text: "Web and mobile apps, from first sketch to launch." },
@@ -156,18 +172,20 @@ services.forEach((service) => {
   serviceList.append(item);
 });
 
-// The additional entries are placeholder copy until real testimonials are supplied.
-const reviews = [
-  {
-    text: "I expected a website and got a calmer business. The first drop sold out before lunch.",
-    name: "Sushanth",
-    role: "Head of Product, Tally Money",
-    avatar: "assets/review-sushanth.png",
-  },
-  { text: "The new product flow made the whole experience feel simpler and more considered.", name: "Sample client 01", role: "Placeholder testimonial", initials: "01" },
-  { text: "Our website finally gives people a clear sense of what we do and why it matters.", name: "Sample client 02", role: "Placeholder testimonial", initials: "02" },
-  { text: "The visual system brought consistency to every touchpoint without losing our personality.", name: "Sample client 03", role: "Placeholder testimonial", initials: "03" },
-];
+// Add approved testimonials here with text, name, role and initials.
+const approvedReviews = [];
+const previewReviews = [
+  { text: "I expected a website and got a calmer business. The first drop sold out before lunch.", initials: "01" },
+  { text: "The new product flow made the whole experience feel simpler and more considered.", initials: "02" },
+  { text: "Our website finally gives people a clear sense of what we do and why it matters.", initials: "03" },
+  { text: "The visual system brought consistency to every touchpoint without losing our personality.", initials: "04" },
+].map(review => ({ ...review, name: "Sample review", role: "Local preview only" }));
+const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const reviews = localPreview && !approvedReviews.length ? previewReviews : approvedReviews;
+$("#reference-request").hidden = reviews.length > 0;
+$(".review-mark").hidden = reviews.length === 0;
+$(".review-viewport").hidden = reviews.length === 0;
+$(".review-controls").hidden = reviews.length < 2;
 const reviewTrack = $(".review-track");
 const reviewDots = $(".review-dots");
 const reviewPrev = $(".review-prev");
@@ -197,6 +215,7 @@ function showReview(index) {
 }
 function updateReviewAutoplay() {
   clearInterval(reviewTimer);
+  if (reviews.length < 2) return;
   const menuButton = $(".menu-toggle");
   const menuVisible = getComputedStyle(menuButton).display !== "none";
   if (document.hidden || $("#tab-reviews").getAttribute("aria-selected") !== "true" || (menuVisible && menuButton.getAttribute("aria-expanded") !== "true")) return;
@@ -209,7 +228,7 @@ function moveReview(step) {
 reviewPrev.addEventListener("click", () => moveReview(-1));
 reviewNext.addEventListener("click", () => moveReview(1));
 document.addEventListener("visibilitychange", updateReviewAutoplay);
-showReview(0);
+if (reviews.length) showReview(0);
 
 // Profile tabs
 const tabs = $$('[role="tab"]');

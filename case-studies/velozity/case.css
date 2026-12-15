@@ -1,6 +1,14 @@
 .hero-cover {
   background: #143744 url("media/sky.png") center 46% / cover;
 }
+.project-details {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  row-gap: 12px;
+  margin: clamp(44px, 3.5vw, 60px) 0 0;
+}
+.project-details dt { color: var(--muted); }
+.story aside:has(.project-details) nav { margin-top: clamp(44px, 3.5vw, 60px); }
 .hero-cover img {
   width: min(73vw, 98svh, 1200px);
   height: auto;
@@ -51,6 +59,8 @@
   .hero-cover img { width: min(88vw, 102svh); }
 }
 @media (max-width: 767px) {
+  .project-details { margin-top: 0; row-gap: 8px; }
+  .story aside:has(.project-details) nav { margin-top: 36px; }
   .hero-cover img { width: 100%; }
   .story .billing-example, .story .letters { margin-inline: calc(-1 * var(--gutter)); padding: 28px var(--gutter); }
 }
