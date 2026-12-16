@@ -37,7 +37,7 @@ function frame(item) {
     if (item.imageSize) {
       img.width = item.imageSize.width;
       img.height = item.imageSize.height;
-      img.style.objectFit = "contain";
+      img.style.objectFit = item.imageFit || "contain";
     }
     img.loading = "lazy";
     img.decoding = "async";
