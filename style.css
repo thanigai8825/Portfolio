@@ -975,6 +975,7 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
 
 /* ---------- Phone (phone 3) ---------- */
 @media (max-width: 599px) {
+  #work-title { display: none; }
   :root {
     --design-width: 358;
     --mobile-header-height: 76px;

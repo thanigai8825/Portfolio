@@ -11,6 +11,13 @@ function slot(h, extra = {}) {
   return { title: "Project Name", brief: PLACEHOLDER_BRIEF, image: "", alt: "", h, ...extra };
 }
 
+const websiteCardRatios = {
+  "velozity": "728 / 760",
+  "zyflow": "728 / 760",
+  "guiding-elephant": "728 / 700",
+  "kelly-loh": "728 / 480",
+};
+
 const library = [
   {
     id: "product",
@@ -19,20 +26,20 @@ const library = [
     slots: [
       slot([420, 346, 320], {
         title: "Rootally AI",
-        image: "assets/rootally-thumbnail.png?v=ff704c39",
+        image: "assets/project-cards/rootally.png",
         alt: "Allycare’s health assessment dashboard on a phone",
-        frameAspectRatio: "2262 / 1260",
-        imageSize: { width: 3840, height: 2160 },
+        frameAspectRatio: "1504 / 1300",
+        imageSize: { width: 1504, height: 1300 },
         imageFit: "cover",
         brief: "Rootally AI makes Allycare, an app that uses your phone’s camera to assess mobility and track progress over time.",
         href: "case-studies/rootally/",
       }),
       slot([420, 346, 320], {
         title: "Velozity",
-        image: "case-studies/velozity/media/thumbnail.webp",
+        image: "assets/project-cards/velozity-product.png",
         alt: "The Velozity workspace with a drop-in call highlighted",
-        frameAspectRatio: "2262 / 1260",
-        imageSize: { width: 1178, height: 656 },
+        frameAspectRatio: "1504 / 1508",
+        imageSize: { width: 1504, height: 1508 },
         brief: "Velozity is a virtual office where teams chat, join calls and work with AI agents on shared tasks.",
         href: "case-studies/velozity/",
       }),
@@ -45,7 +52,8 @@ const library = [
     slots: websiteProjects.map(project => slot(project.cardHeights, {
       title: project.title,
       brief: project.brief,
-      image: `websites/media/${project.slug}.webp`,
+      image: websiteCardRatios[project.slug] ? `assets/project-cards/${project.slug}.png` : `websites/media/${project.slug}.webp`,
+      frameAspectRatio: websiteCardRatios[project.slug],
       href: `websites/?project=${project.slug}`,
     })),
   },

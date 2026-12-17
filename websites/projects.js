@@ -16,23 +16,6 @@ const websiteProjects = [
     brief: "Give visitors a feel for an office shared by people and AI agents. We A/B tested page designs and interactions to find a clearer path from exploring the product to signing up.",
   },
   {
-    slug: "growhut",
-    cardHeights: [269, 400, 320],
-    title: "Growhut",
-    role: "Case study design & interaction",
-    url: "https://growhut.in/case-study.html",
-    preview: "capture",
-    challenge: "A prospective client looking for healthcare experience shouldn’t have to read eight case studies to find it. The index needed to make very different products easy to browse while giving each one a visual identity of its own.",
-    decisions: [
-      ["Give every project the same opening", "I organised each introduction around a product name, a short account of the problem and a view of the interface. Eddflix opens with education payments. DRCFO opens with clinic operations. The structure stays familiar while the work changes."],
-      ["Keep your place as you browse", "The project list stays alongside the work on desktop. As one project gives way to the next, the active name changes with it. Visitors can follow the sequence or jump to a product that resembles their own."],
-    ],
-    detailAlt: "DRCFO selected in Growhut’s project index beside its clinic dashboard, mobile interface and case study introduction.",
-    caption: "The DRCFO entry pairs the clinic dashboard with a short brief. The index keeps the other seven projects within reach.",
-    result: "A client can browse the range of Growhut’s work, identify a relevant project and move straight into its case study.",
-    brief: "Reimagined Growhut’s case studies around the products themselves. Large interface details and scroll transitions tell a different story for each project, from education payments to clinic software.",
-  },
-  {
     slug: "zyflow",
     cardHeights: [346, 327, 320],
     title: "Zyflow",
