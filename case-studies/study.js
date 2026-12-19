@@ -6,6 +6,37 @@ for (const chapter of document.querySelectorAll(".tour-chapters button")) {
   });
 }
 
+if (tour && document.body.classList.contains("rootally")) {
+  const buttons = [...document.querySelectorAll(".tour-chapters button")];
+  function syncChapter() {
+    const active = buttons.findLast(button => Number(button.dataset.time) <= tour.currentTime);
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button === active));
+  }
+  syncChapter();
+  tour.addEventListener("timeupdate", syncChapter);
+  tour.addEventListener("seeking", syncChapter);
+
+  const hover = matchMedia("(hover: hover) and (pointer: fine)");
+  function syncControls() {
+    tour.controls = !hover.matches || tour.matches(":hover, :focus-within");
+  }
+  for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
+    tour.addEventListener(event, syncControls);
+  }
+  hover.addEventListener("change", syncControls);
+  syncControls();
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= 0.5) {
+      if (!document.hidden && !reducedMotion.matches && !tour.ended) tour.play().catch(() => {});
+    } else {
+      tour.pause();
+    }
+  }, { threshold: 0.5 });
+  observer.observe(tour);
+}
+
 for (const group of document.querySelectorAll(".choices")) {
   const choices = group.querySelectorAll("button");
   for (const button of choices) {

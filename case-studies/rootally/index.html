@@ -23,8 +23,8 @@
     <link rel="preload" href="../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="../../style.css?v=product-cards">
     <link rel="stylesheet" href="../study.css?v=case-summary">
-    <link rel="stylesheet" href="case.css?v=camp-photos">
-    <script src="../study.js" defer></script>
+    <link rel="stylesheet" href="case.css?v=square-tour">
+    <script src="../study.js?v=chapter-pills" defer></script>
   </head>
   <body class="case-study rootally">
     <main>
@@ -43,18 +43,18 @@
           <dl class="project-details">
             <dt>Product</dt><dd>AllyCare</dd>
             <dt>Role</dt><dd>Product designer</dd>
-            <dt>Industry</dt><dd>Digital health</dd>
             <dt>Timeline</dt><dd><time datetime="2024-08">Aug 2024</time> – <time datetime="2025-09">Sep 2025</time></dd>
           </dl>
           <nav aria-label="Jump to a chapter">
-            <a href="#overview">Overview</a>
+            <a href="#overview">In short</a>
             <a href="#problem">Problem</a>
-            <a href="#assessment">Solution</a>
+            <a href="#assessment">Camera guidance</a>
             <a href="#history">Assessment history</a>
             <a href="#leaderboard">Camp leaderboard</a>
             <a href="#reporting">Corporate reports</a>
             <a href="#website">Website &amp; marketing</a>
-            <a href="#results">Results</a>
+            <a href="#results">Impact</a>
+            <a href="#learning">What I learned</a>
           </nav>
         </aside>
 
@@ -65,20 +65,15 @@
 
         <article>
           <section id="overview">
-            <h2>Overview</h2>
-            <h3>Could someone take their first mobility test without a coach?</h3>
-            <p>AllyCare uses a phone camera to assess posture and mobility and give people feedback as they exercise. A companion dashboard lets physiotherapists review progress and see which exercises a patient has completed.</p>
-            <p>I owned product design for AllyCare. At insurer-run wellness camps, that meant helping employees take a first assessment on their own, revisit their scores and join a camp leaderboard. For employers, it meant giving HR teams a clear report for each office.</p>
-            <div class="overview-process">
-              <div><h4>Prototyping &amp; testing</h4><p>I designed the camera setup and exercise prompts, then watched employees work through the assessment at camp.</p></div>
-              <div><h4>Feedback from the floor</h4><p>The directions I gave in person shaped two details in the app: an outline for where to stand and a demonstration of how to move.</p></div>
-            </div>
+            <h2>In short</h2>
+            <h3>AllyCare: Helping employees take a mobility test without any assistance</h3>
+            <p>AllyCare uses a phone camera to assess posture and mobility at insurer-run workplace wellness camps. Employees kept getting stuck during setup and waited for a facilitator. I moved that coaching into the app with a visual outline, a movement demo and a voiceover, so they could finish the test on their own. I also designed the leaderboard now used at every camp, and HR reports that show results by office.</p>
           </section>
 
           <section id="problem">
-            <h2>Problem</h2>
-            <h3>Employees needed help to finish onboarding.</h3>
-            <p>At workplace wellness camps, I saw employees struggle to complete onboarding on their own. They paused during setup and needed someone to show them where to stand or how to move.</p>
+            <h2>The problem</h2>
+            <h3>Employees couldn't get through onboarding without help.</h3>
+            <p>At the camps, I watched people pause during setup and look around for someone to show them where to stand and how to move. A "self-serve" test was relying on a person standing next to it.</p>
             <figure class="camp-photos">
               <div>
                 <img src="media/camp-setup.webp?v=redacted" width="900" height="1600" loading="lazy" alt="Two people standing in front of a device on a stand at a workplace wellness camp.">
@@ -89,12 +84,13 @@
           </section>
 
           <section id="assessment">
-            <h2>Solution</h2>
-            <h3>Put the instructions in the camera view.</h3>
-            <p>I redesigned onboarding to show each step in the camera view. After the change, I watched employees finish onboarding and start their mobility test on their own.</p>
-            <p>To make the test more accessible, I put guidance where people needed it. <strong>Am I in the right position?</strong> A camera outline shows where to stand. <strong>What do I do next?</strong> A demonstration plays alongside the live view so people can follow each movement as they go.</p>
+            <h2>What I did</h2>
+            <h3>1. Put the coaching inside the camera view</h3>
+            <p>An outline shows where to stand, a demo plays beside the live view so people can follow each movement, and a <strong>voiceover guides them into the right spot</strong>.</p>
+            <p class="decision-note"><strong>Why:</strong> these were the things facilitators told people every time, and now they're built into the test through what people see and hear.</p>
+            <p class="decision-note"><strong>Result:</strong> employees went from setup to a finished test without my help.</p>
             <figure class="tour">
-              <video id="tour-video" controls playsinline preload="metadata" poster="media/tour.webp" width="1280" height="720"
+              <video id="tour-video" tabindex="0" muted controls playsinline preload="metadata" poster="media/tour.webp" width="1280" height="720"
                 aria-label="Silent AllyCare walkthrough showing setup, camera positioning, guided exercises and the assessment report">
                 <source src="media/tour.mp4" type="video/mp4">
               </video>
@@ -110,9 +106,9 @@
 
           <section id="history">
             <h2>Assessment history</h2>
-            <h3>Which score should someone see before the next test?</h3>
-            <p>The latest score tells you how one session went. A personal best gives you a target that holds steady even after a difficult day. I chose the personal best for the start screen and paired it with the time since the last test.</p>
-            <p>I organized <strong>View Reports</strong> by session. That’s where someone could look up their latest score, revisit an earlier test and compare the posture feedback behind each result.</p>
+            <h3>2. Show the personal best, not the latest score</h3>
+            <p>The start screen shows the best score (85) and how long ago the last test was (7 days). Past sessions sit under View Reports.</p>
+            <p class="decision-note"><strong>Why:</strong> a personal best is a steady target that doesn't drop after one bad day.</p>
             <figure class="screens">
               <div class="choices" role="group" aria-label="Explore the AllyCare screens">
                 <button type="button" aria-pressed="true" aria-controls="last-test">Assessment</button>
@@ -137,8 +133,9 @@
 
           <section id="leaderboard">
             <h2>Camp leaderboard</h2>
-            <h3>From a personal score to a workplace challenge.</h3>
-            <p>I designed a leaderboard that ranks employees by their health score. After an assessment, participants can see where they stand among colleagues at the same camp.</p>
+            <h3>3. Add a camp leaderboard</h3>
+            <p>Employees can see where they rank among colleagues at the same camp.</p>
+            <p class="decision-note"><strong>Result:</strong> it shipped and runs at every insurer camp. Friendly competition <strong>boosted engagement.</strong></p>
             <figure class="screens">
               <div class="screen-detail">
                 <img src="media/home.jpg" width="1500" height="3260" loading="lazy" alt="AllyCare home with View Leaderboard above the assessments and a daily challenge below.">
@@ -148,21 +145,19 @@
                 </div>
               </div>
             </figure>
-            <p>We shipped the leaderboard, and insurers now display it at every camp. Friendly competition <strong>boosted the engagement.</strong> Seeing colleagues’ scores made employees more willing to take the assessment and see how their own score compared.</p>
           </section>
 
           <section id="reporting">
             <h2>Corporate reports</h2>
-            <h3>Wellness camp results by office</h3>
-            <p>Insurers offer AllyCare through employee benefits and run wellness camps at their clients’ offices. After each camp, the employer’s HR or wellness coordinator receives a report to plan follow-up activities.</p>
-            <p>When one employer ran camps at several offices, the report could mix their results. A coordinator couldn’t tell which office needed support. I grouped assessments by camp location and labeled each set of findings with the office it belonged to.</p>
-            <p>I redesigned Rootally’s existing organization report. I gave each office the same section layout and paired each chart with a plain-language explanation so HR teams could compare results and see where to follow up.</p>
+            <h3>4. Make HR reports readable by office</h3>
+            <p>When one employer ran camps at several offices, results got mixed together. I grouped them by location and added a plain-language explanation to every chart.</p>
+            <p class="decision-note"><strong>Result:</strong> HR teams can see which office needs follow-up.</p>
           </section>
 
           <section id="website">
             <h2>Website &amp; marketing</h2>
-            <h3>A website redesign and marketing campaigns for AllyCare</h3>
-            <p>Before someone tried AllyCare, “AI health assessment” left a lot to the imagination. For the email artwork, I paired familiar movements with the kind of feedback people could expect, from a posture score to a heart rate reading.</p>
+            <h3>5. Explain "AI health assessment" visually</h3>
+            <p>I redesigned the website, built employer pitch decks, and made email artwork and campaign videos that showed what the feedback looks like.</p>
             <figure>
               <div class="art">
                 <img src="media/fitness.jpg" width="400" height="429" loading="lazy" alt="A lunge paired with a fitness rating.">
@@ -171,14 +166,19 @@
               </div>
               <figcaption>AllyCare email artwork for fitness, posture and vital signs.</figcaption>
             </figure>
-            <p>I also redesigned Rootally AI’s website, created pitch decks for conversations with employers and produced graphics and animated videos for campaigns.</p>
           </section>
 
           <section id="results">
-            <h2>Results</h2>
-            <h3>Employees could complete the test on their own.</h3>
-            <p>At the camps, I watched many employees go from camera setup to a completed assessment without needing me to step in. The guidance I used to give in person was now part of the test.</p>
-            <p>After camp, employees could revisit their results in History, and HR teams could plan follow-ups by office. The team also ran email campaigns to bring employees back. I designed the artwork for those emails.</p>
+            <h2>Impact</h2>
+            <ul>
+              <li>Employees completed the test on their own</li>
+              <li>The leaderboard runs at every insurer camp</li>
+              <li>HR teams plan follow-ups by office</li>
+            </ul>
+          </section>
+          <section id="learning">
+            <h2>What I learned</h2>
+            <p>At camp, the most useful moment was the pause before someone asked for help. Hearing the facilitator’s answer showed me exactly what the camera view needed to explain.</p>
           </section>
         </article>
       </div>

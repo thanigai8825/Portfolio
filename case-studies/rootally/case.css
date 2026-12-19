@@ -91,3 +91,26 @@
   .screen-detail img { width: min(72%, 236px); }
   .screen-detail > div { min-height: 7.5em; }
 }
+
+.story .tour-chapters button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.story .tour-chapters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+}
+#results ul { list-style: disc outside; padding-inline-start: 1.4em; }
+#results li + li { margin-top: .5em; }
+
+.story p + .decision-note { margin-top: 16px; }
+
+.tour video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+  background: transparent;
+}
