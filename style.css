@@ -8,6 +8,8 @@
 
 /* Tokens from the Figma designs (Descktop1, iPad 2, phone 3). */
 :root {
+  /* Per side: 44px at 390px, 80px from 1440px upward. */
+  --section-divider-gap: clamp(44px, calc(44px + (100vw - 390px) * 0.034285715), 80px);
   color-scheme: light;
   --ink: #161616;
   --muted: #7c7c7c;
@@ -617,17 +619,17 @@ button {
 .projects {
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: var(--section-divider-gap);
 }
 .category:first-child {
-  padding-top: 27px;
+  padding-top: 15px;
   border-top: 0;
 }
 .category {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-top: 16px;
+  padding-top: var(--section-divider-gap);
   border-top: 1px solid var(--rule);
   scroll-margin-top: 24px;
 }
@@ -733,8 +735,8 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
 
 /* ---------- Footer ---------- */
 .site-footer {
-  margin-top: 120px;
-  padding-top: 43px;
+  margin-top: var(--section-divider-gap);
+  padding-top: var(--section-divider-gap);
   border-top: 1px solid var(--rule);
 }
 .footer-grid {
@@ -909,7 +911,7 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
     margin-bottom: 0;
   }
   .category:first-child {
-    padding-top: 10px;
+    padding-top: 24px;
   }
   .filter {
     font-size: 18px;
@@ -953,10 +955,6 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
     font-size: 14px;
   }
 
-  .site-footer {
-    margin-top: 120px;
-    padding-top: 43px;
-  }
   .footer-grid {
     grid-template-columns: 376px minmax(0, 1fr);
     row-gap: 60px;
@@ -1054,7 +1052,7 @@ a.card:hover .card-title, a.card:focus-visible .card-title { text-decoration: un
     padding-bottom: 32px;
   }
   .category:first-child {
-    padding-top: 6px;
+    padding-top: 16px;
   }
   .work-bar {
     padding-bottom: 16px;

@@ -72,8 +72,8 @@
 .story article { min-width: 0; font-size: var(--body); line-height: 1.5; }
 .story section { scroll-margin-top: var(--space); }
 .story section + section {
-  margin-top: clamp(72px, 8vw, 140px);
-  padding-top: var(--space);
+  margin-top: var(--section-divider-gap);
+  padding-top: var(--section-divider-gap);
   border-top: 1px solid var(--rule);
 }
 .story h2, .story figcaption, .case-study footer p {
@@ -159,9 +159,9 @@
 }
 .book-call:hover { background: #e6e6e6; }
 .next-study {
-  margin-top: clamp(48px, 6vw, 96px);
+  margin-top: var(--section-divider-gap);
   border-top: 1px solid #444;
-  padding-top: 24px;
+  padding-top: var(--section-divider-gap);
   font-size: var(--body);
 }
 .case-study .next-study p { color: #bbb; }
